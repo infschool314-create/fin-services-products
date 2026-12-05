@@ -4,76 +4,75 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="tool">
-  <meta name="design-style" content="briefing">
-  <title>Фінансова грамотність · 9 клас — Інтерактивний веб-аркуш</title>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="design-style" content="handbook">
+  <title>Фінансова грамотність (9 клас) — Інтерактивний веб-аркуш</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
 
-      /* Page and surfaces: warm stone-white paper (Briefing) */
-      --background: #faf9f5;
-      --surface-container-low: #ffffff;
-      --surface-container: #f1efe8;
-      --surface-container-high: #e6e2d6;
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
 
       /* Ink */
-      --on-surface: #17181a;
-      --on-surface-variant: #56585c;
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
 
       /* Rules */
-      --outline: #17181a;
-      --outline-variant: #dedad0;
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
 
       /* Accents */
-      --primary: #17181a;
-      --on-primary: #faf9f5;
-      --primary-container: #f2b705;
-      --on-primary-container: #17181a;
-      --secondary: #1f4e5f;
-      --tertiary: #785008;
-      --error: #b42318;
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
       --on-error: #ffffff;
-      --error-bg: #fef3f2;
-      --error-border: #fecdca;
 
       /* Semantic */
-      --positive: #1d6b45;
-      --positive-bg: #ecfdf3;
-      --positive-border: #abefc6;
-      --warning: #92560a;
-      --warning-bg: #fffaeb;
-      --warning-border: #fedf89;
-      --focus: #1f4e5f;
+      --positive: #00703c;
+      --positive-container: #e6f2ec;
+      --error-container: #fdeae7;
+      --warning: #b86e00;
+      --focus: var(--primary);
 
       /* Data series */
-      --data-1: #1f4e5f;
-      --data-2: #d99000;
-      --data-3: #2b6e52;
-      --data-4: #b84a39;
-      --data-context: #c4bfb2;
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
 
-      /* Fonts (Cyrillic-complete pairing) */
-      --font-headline: 'Noto Sans', 'Source Serif 4', serif;
-      --font-serif: 'Source Serif 4', 'Noto Sans', serif;
-      --font-body: 'Noto Sans', sans-serif;
-      --font-label: 'JetBrains Mono', 'Noto Sans', monospace;
+      /* Fonts (Cyrillic-first) */
+      --font-headline: 'Noto Sans', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans', 'Public Sans', sans-serif;
 
-      /* Shape */
-      --rounded: 0.25rem;
-      --rounded-lg: 0.375rem;
-      --rounded-full: 0.25rem;
+      /* Shape (Handbook square) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
 
       /* Style effects */
-      --section-rule: 1.5px solid var(--outline);
-      --card-border: 1px solid var(--outline-variant);
-      --badge-radius: 2px;
-      --heading-tracking: -0.02em;
-      --label-tracking: 0.06em;
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-positive: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
 
       /* Type scale (Focused Tool) */
-      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
@@ -93,220 +92,177 @@
       --dur-short: 220ms;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
       margin: 0;
       padding: 0;
-      background-color: var(--background);
+      background: var(--background);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.6;
+      line-height: 1.5;
       -webkit-user-select: none;
-      -moz-user-select: none;
       user-select: none;
     }
+    header { position: static !important; }
 
-    header {
-      position: static !important;
-    }
-
-    input, textarea, select, button {
+    button, input, select, textarea {
       font-family: inherit;
       font-size: var(--body-size);
     }
-
-    input, textarea, select {
+    input, select {
       -webkit-user-select: text;
-      -moz-user-select: text;
       user-select: text;
     }
 
     .page-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-xl);
+      gap: var(--space-lg);
       padding: var(--space-lg);
       max-width: 1120px;
       margin: 0 auto;
       overflow: hidden;
     }
+    .page-grid * { min-width: 0; }
 
-    .page-grid * {
-      min-width: 0;
-    }
-
-    /* Dossier Header & Section Bar */
-    .dossier-bar {
+    /* Top index rule & header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: var(--space-sm);
-      border-bottom: var(--section-rule);
-      padding-bottom: var(--space-sm);
-      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .dossier-left {
+    .status-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: var(--space-sm);
     }
 
-    .dossier-pill {
+    .status-tag {
+      display: inline-block;
       background: var(--primary-container);
       color: var(--on-primary-container);
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 0.72rem;
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: var(--badge-radius);
-    }
-
-    .dossier-meta {
+      padding: var(--space-xs) var(--space-sm);
       font-family: var(--font-label);
+      font-weight: 700;
       font-size: var(--label-size);
-      color: var(--on-surface-variant);
       text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-radius: var(--rounded);
     }
 
-    .integrity-strip {
+    .status-tag--warn {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: var(--space-md) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    /* Section layout */
+    .worksheet-section {
+      border-top: 2px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-title-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: var(--space-sm);
+      flex-wrap: wrap;
     }
 
-    .integrity-badge {
+    .step-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      background: var(--surface-container);
-      border: var(--card-border);
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
       border-radius: var(--rounded);
-      padding: 0.2rem 0.6rem;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface);
-      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
-    .integrity-badge--warn {
-      background: var(--warning-bg);
-      border-color: var(--warning-border);
-      color: var(--warning);
-    }
-
-    .title {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: var(--display-size);
-      letter-spacing: var(--heading-tracking);
-      line-height: 1.12;
-      color: var(--on-surface);
+    .section-desc {
       margin: 0;
-    }
-
-    .standfirst {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: var(--subhead-size);
-      color: var(--secondary);
-      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
       max-width: 68ch;
     }
 
-    .aside-box {
-      background: var(--surface-container);
-      border-top: var(--section-rule);
-      padding: var(--space-md);
-      margin-top: var(--space-md);
-      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
-      font-size: 0.9rem;
-      color: var(--on-surface-variant);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-
-    .shield-notice {
-      display: none;
-      margin-top: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      border-radius: var(--rounded);
-      color: var(--warning);
-      font-size: 0.875rem;
-      font-weight: 600;
-    }
-
-    .shield-notice.is-visible {
-      display: block;
-    }
-
-    /* Student Profile Panel */
-    .figure-card {
+    /* Inset callout */
+    .inset {
+      border-left: var(--inset-rule);
       background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
     }
 
-    .card-stack {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
+    .inset--error {
+      border-left: var(--inset-rule-error);
+      background: var(--error-container);
     }
 
-    .card-stack--lg {
-      gap: var(--space-lg);
+    .inset--positive {
+      border-left: var(--inset-rule-positive);
+      background: var(--positive-container);
     }
 
-    .card-subheading {
-      margin: var(--space-xs) 0 0 0;
-      font-family: var(--font-serif);
-      font-size: 1.2rem;
-    }
-
-    .field-hint--flush {
-      margin: var(--space-xs) 0 0 0;
-    }
-
-    .submit-title {
-      display: block;
-    }
-
-    .btn--secondary {
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      border-color: var(--outline-variant);
-      align-self: flex-start;
-    }
-
-    .btn--secondary:hover:not(:disabled) {
-      border-color: var(--secondary);
-      background: var(--surface-container);
-    }
-
-    .is-hidden {
-      display: none !important;
-    }
-
+    /* Student identity row */
     .student-grid {
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      gap: var(--space-lg);
+      gap: var(--space-md);
       align-items: end;
     }
 
@@ -316,524 +272,414 @@
       gap: var(--space-xs);
     }
 
+    .field-group--error {
+      border-left: var(--inset-rule-error);
+      padding-left: var(--space-md);
+    }
+
     .field-label {
       font-weight: 700;
-      font-size: 0.875rem;
       color: var(--on-surface);
+      display: block;
     }
 
     .field-hint {
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       color: var(--on-surface-variant);
     }
 
-    .input-control, .select-control, .textarea-control {
-      width: 100%;
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      border: 1.5px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      padding: 0.625rem 0.75rem;
-      min-height: 44px;
-      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    .field-error-text {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--error);
+      display: none;
     }
 
-    .select-control {
-      padding-right: 2rem;
+    .field-group--error .field-error-text {
+      display: block;
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
       cursor: pointer;
     }
 
-    .textarea-control {
-      min-height: 88px;
-      resize: vertical;
-      line-height: 1.5;
+    .text-input:focus-visible,
+    .select-input:focus-visible,
+    .button:focus-visible,
+    .radio-option input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
     }
 
-    .input-control:hover:not(:disabled),
-    .select-control:hover:not(:disabled),
-    .textarea-control:hover:not(:disabled) {
-      border-color: var(--secondary);
+    /* Task 1 Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
     }
 
-    .input-control:focus-visible,
-    .select-control:focus-visible,
-    .textarea-control:focus-visible,
-    .btn:focus-visible,
-    .check-chip input:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-      border-color: var(--focus);
+    .classifier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
     }
 
-    .input-control:disabled,
-    .select-control:disabled,
-    .textarea-control:disabled {
-      background: var(--surface-container);
-      color: var(--on-surface-variant);
-      cursor: not-allowed;
-      opacity: 0.85;
+    .classifier-table th {
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+      vertical-align: bottom;
     }
 
-    .input-error {
-      border-color: var(--error) !important;
-      background-color: var(--error-bg);
+    .classifier-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
     }
 
-    /* Section Headings */
-    .section-block {
+    .item-name-cell {
+      font-weight: 700;
+      color: var(--on-surface);
+      min-width: 170px;
+    }
+
+    /* Task 2 Goal Roadmap */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .goal-panel {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
       justify-content: space-between;
-      gap: var(--space-sm);
-      border-bottom: var(--section-rule);
-      padding-bottom: var(--space-sm);
     }
 
-    .section-title-wrap {
+    .goal-meta {
       display: flex;
-      align-items: center;
+      justify-content: space-between;
+      align-items: baseline;
       gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
     }
 
-    .index-num {
-      font-family: var(--font-label);
+    .goal-person {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+    }
+
+    .goal-horizon {
       font-weight: 700;
       font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--on-primary-container);
       background: var(--primary-container);
-      padding: 0.15rem 0.45rem;
-      border-radius: var(--badge-radius);
+      padding: var(--space-xs) var(--space-sm);
     }
 
-    .section-title {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: var(--headline-size);
-      letter-spacing: var(--heading-tracking);
-      margin: 0;
-      color: var(--on-surface);
-    }
-
-    .section-points {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--secondary);
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-
-    .section-lead {
-      margin: 0;
-      color: var(--on-surface-variant);
-      max-width: 72ch;
-    }
-
-    /* Task 1: Classifier Grid */
-    .classifier-list {
+    /* Task 3 MFO Case */
+    .mfo-facts-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
       gap: var(--space-md);
     }
 
-    .classifier-row {
+    .key-figure {
+      border-left: var(--inset-rule);
       background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
+      padding: var(--space-md);
+    }
+
+    .key-figure-label {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .key-figure-val {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .calc-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.2fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: var(--space-md);
       align-items: end;
     }
 
-    .item-name-box {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      align-self: center;
-    }
-
-    .item-order {
-      font-family: var(--font-label);
-      font-weight: 600;
-      font-size: var(--label-size);
-      color: var(--secondary);
-      background: var(--surface-container);
-      padding: 0.2rem 0.45rem;
-      border-radius: var(--badge-radius);
-      flex-shrink: 0;
-    }
-
-    .item-title {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--on-surface);
-      line-height: 1.35;
-    }
-
-    /* Task 2: Goal Roadmap */
-    .roadmap-grid {
+    .quiz-blocks {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
       gap: var(--space-lg);
+      margin-top: var(--space-sm);
     }
 
-    .case-card {
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .case-head {
-      border-bottom: 1px solid var(--outline-variant);
-      padding-bottom: var(--space-sm);
-    }
-
-    .case-horizon {
-      display: inline-block;
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--secondary);
-      background: var(--surface-container);
-      padding: 0.15rem 0.5rem;
-      border-radius: var(--badge-radius);
-      margin-bottom: var(--space-xs);
-    }
-
-    .case-title {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.15rem;
+    .quiz-fieldset {
+      border: 0;
+      border-top: 1px solid var(--outline-variant);
       margin: 0;
-      color: var(--on-surface);
+      padding: var(--space-md) 0 0 0;
     }
 
-    .case-desc {
-      margin: var(--space-xs) 0 0 0;
-      font-size: 0.92rem;
-      color: var(--on-surface-variant);
+    .quiz-legend {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-sm);
+      padding: 0;
     }
 
-    .tools-checklist {
+    .radio-list {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-xs);
+      gap: var(--space-sm);
     }
 
-    .check-chip {
+    .radio-option {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: var(--space-sm);
-      padding: 0.5rem 0.65rem;
+      padding: var(--space-sm) var(--space-md);
       border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
       background: var(--background);
       cursor: pointer;
       min-height: 44px;
-      font-size: 0.9rem;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
 
-    .check-chip:hover {
-      background: var(--surface-container);
-      border-color: var(--secondary);
+    .radio-option:hover {
+      background: var(--surface-container-low);
     }
 
-    .check-chip input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--secondary);
+    .radio-option input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
       flex-shrink: 0;
       cursor: pointer;
     }
 
-    /* Task 3: MFO & 5 Steps */
-    .mfo-banner {
-      background: var(--surface-container);
-      border-left: 4px solid var(--secondary);
-      border-radius: var(--rounded);
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-
-    .mfo-facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-lg);
-    }
-
-    .mfo-fact {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .mfo-fact-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      text-transform: uppercase;
-    }
-
-    .mfo-fact-val {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.25rem;
-      color: var(--on-surface);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .mfo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-
-    .mfo-open-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-md);
-    }
-
+    /* Task 3B: 5 Steps */
     .steps-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
     }
 
     .step-item {
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       gap: var(--space-md);
       align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
     }
 
-    .step-badge {
-      font-family: var(--font-label);
-      font-weight: 700;
-      font-size: 0.85rem;
-      background: var(--primary);
-      color: var(--on-primary);
-      width: 28px;
-      height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: var(--badge-radius);
-      margin-top: 2px;
-    }
-
-    .step-title {
-      font-weight: 700;
-      margin: 0 0 var(--space-xs) 0;
-      color: var(--on-surface);
+    .step-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
     }
 
     .step-text {
-      margin: 0;
-      color: var(--on-surface-variant);
-      line-height: 1.75;
+      line-height: 1.85;
     }
 
-    .inline-blank {
+    .inline-gap-input {
       display: inline-block;
-      width: min(320px, 100%);
+      width: auto;
+      min-width: 220px;
+      max-width: 100%;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      margin: 0 var(--space-xs);
+      border: 2px solid var(--outline);
       background: var(--background);
       color: var(--on-surface);
-      border: 1.5px solid var(--secondary);
-      border-radius: var(--rounded);
-      padding: 0.35rem 0.6rem;
-      min-height: 38px;
-      margin: 0.15rem 0.25rem;
+      font-weight: 700;
       vertical-align: middle;
     }
 
-    .inline-blank:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
+    .inline-gap-input--wide {
+      min-width: 310px;
     }
 
-    /* Submission & Result Card */
-    .submit-panel {
-      background: var(--surface-container-low);
-      border: var(--card-border);
-      border-top: 3px solid var(--primary);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
+    /* Action Bar & Buttons */
+    .submit-zone {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-lg);
+      display: grid;
       gap: var(--space-md);
+      justify-items: start;
     }
 
-    .submit-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-sm);
+    .button {
+      font: 700 1rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
       border-radius: var(--rounded);
-      padding: 0.75rem 1.5rem;
-      min-height: 46px;
-      font-weight: 700;
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      box-shadow: var(--button-ground);
       cursor: pointer;
-      border: 1.5px solid transparent;
       transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
     }
 
-    .btn--primary {
-      background: var(--primary);
-      color: var(--on-primary);
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
     }
 
-    .btn--primary:hover:not(:disabled) {
-      background: var(--secondary);
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
     }
 
-    .btn:disabled {
-      opacity: 0.55;
+    .button:disabled {
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
-    .inline-alert {
+    .inline-notice {
       display: none;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      font-weight: 600;
-      font-size: 0.9375rem;
+      width: 100%;
     }
 
-    .inline-alert.is-visible {
+    .inline-notice.is-visible {
       display: block;
     }
 
-    .inline-alert--error {
-      background: var(--error-bg);
-      border: 1px solid var(--error-border);
-      color: var(--error);
-    }
-
-    .result-box {
+    /* Final Result View (ONLY score + send status) */
+    .result-screen {
       display: none;
-      background: var(--surface-container);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      flex-direction: column;
-      gap: var(--space-md);
+      gap: var(--space-lg);
+      padding: var(--space-lg) 0;
     }
 
-    .result-box.is-visible {
-      display: flex;
+    .result-screen.is-visible {
+      display: grid;
     }
 
-    .score-label {
-      font-family: var(--font-label);
+    .score-panel {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 560px;
+    }
+
+    .score-panel-kicker {
       font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
-      color: var(--on-surface-variant);
-    }
-
-    .score-value {
-      font-family: var(--font-serif);
       font-weight: 700;
-      font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-      color: var(--on-surface);
-      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+      margin-bottom: var(--space-xs);
+    }
+
+    .score-panel-value {
+      font-weight: 800;
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      line-height: 1.05;
       font-variant-numeric: tabular-nums;
+      margin: 0;
     }
 
-    .email-status {
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      font-weight: 600;
+    .diagnostic-box {
+      max-width: 680px;
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+    }
+
+    .diagnostic-box--success {
+      border-left: var(--inset-rule-positive);
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    .diagnostic-box--error {
+      border-left: var(--inset-rule-error);
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    .diagnostic-title {
+      font-weight: 800;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .diagnostic-detail {
+      margin: 0;
       font-size: 0.9375rem;
-      border: 1px solid transparent;
+      word-break: break-word;
     }
 
-    .email-status--sending {
-      background: var(--warning-bg);
-      border-color: var(--warning-border);
-      color: var(--warning);
-    }
-
-    .email-status--success {
-      background: var(--positive-bg);
-      border-color: var(--positive-border);
-      color: var(--positive);
-    }
-
-    .email-status--error {
-      background: var(--error-bg);
-      border-color: var(--error-border);
-      color: var(--error);
-    }
-
-    .sr-only-label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 900px) {
-      .classifier-row {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      }
-      .item-name-box {
-        grid-column: 1 / -1;
-      }
+    .hidden {
+      display: none !important;
     }
 
     @media (max-width: 640px) {
       .page-grid {
         padding: var(--space-md);
-        gap: var(--space-lg);
       }
       .student-grid {
         grid-template-columns: minmax(0, 1fr);
       }
-      .classifier-row {
-        grid-template-columns: minmax(0, 1fr);
-        padding: var(--space-md);
-      }
-      .step-item {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .inline-blank {
+      .inline-gap-input,
+      .inline-gap-input--wide {
         width: 100%;
+        min-width: 0;
         margin: var(--space-xs) 0;
+      }
+      .classifier-table,
+      .classifier-table thead,
+      .classifier-table tbody,
+      .classifier-table th,
+      .classifier-table td,
+      .classifier-table tr {
+        display: block;
+      }
+      .classifier-table thead {
+        display: none;
+      }
+      .classifier-table tr {
+        border-bottom: 2px solid var(--outline-variant);
+        padding: var(--space-sm) 0;
+      }
+      .classifier-table td {
+        border-bottom: 0;
+        padding: var(--space-xs) 0;
+      }
+      .classifier-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 700;
+        font-size: 0.8125rem;
+        color: var(--on-surface-variant);
+        margin-bottom: var(--space-xs);
       }
     }
 
@@ -847,234 +693,198 @@
   </style>
 </head>
 <body>
-  <main class="page-grid" id="worksheet-root">
+  <main class="page-grid" id="app-root">
     <header>
-      <div class="dossier-bar">
-        <div class="dossier-left">
-          <span class="dossier-pill">Фінансова грамотність</span>
-          <span class="dossier-meta">9 клас · Контрольний веб-аркуш</span>
-        </div>
-        <div class="integrity-strip">
-          <span class="integrity-badge" id="tab-counter-badge">Перемикань вкладок: <strong id="tab-switch-count">0</strong></span>
-          <span class="integrity-badge" id="attempt-badge">Спроба: <strong>1 з 1</strong></span>
+      <div class="index-header">
+        <span>Фінансова грамотність · 9 клас</span>
+        <div class="status-strip">
+          <span class="status-tag">Максимум: 12 балів</span>
+          <span class="status-tag" id="tab-counter-badge">Перемикань вкладок: 0</span>
         </div>
       </div>
-
-      <h1 class="title">Фінансові послуги, планування цілей та ризики запозичень</h1>
-      <p class="standfirst">Практичний робочий аркуш: класифікація фінансових інструментів, вибір стратегії заощаджень та аналіз вартості мікрокредитів.</p>
-
-      <div class="aside-box">
-        <span>Заповніть усі три завдання самостійно. Після натискання кнопки завершення результати автоматично надсилаються вчителю, а повторне проходження блокується.</span>
-        <span class="dossier-meta">Максимум: 40 балів</span>
-      </div>
-
-      <div class="shield-notice" id="shield-notice" role="status" aria-live="polite"></div>
+      <h1>Інтерактивний веб-аркуш із фінансової грамотності</h1>
+      <p class="lede">Виконайте три практичні завдання послідовно. У роботі діє обмеження в одну спробу, копіювання тексту заблоковане, а перемикання між вкладками фіксуються у звіті вчителю.</p>
     </header>
 
-    <!-- Ідентифікація учня -->
-    <section class="figure-card" aria-labelledby="student-heading">
-      <h2 class="sr-only-label" id="student-heading">Дані учня</h2>
-      <div class="student-grid">
-        <div class="field-group">
-          <label class="field-label" for="student-name">ПІБ учня (прізвище, ім'я, по батькові)</label>
-          <input class="input-control" type="text" id="student-name" autocomplete="off" placeholder="Наприклад: Коваленко Андрій Сергійович">
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="student-class">Клас</label>
-          <input class="input-control" type="text" id="student-class" autocomplete="off" placeholder="Наприклад: 9-А">
-        </div>
-      </div>
-    </section>
-
-    <!-- ЗАВДАННЯ 1 -->
-    <section class="section-block" aria-labelledby="task1-heading">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <span class="index-num">01</span>
-          <h2 class="section-title" id="task1-heading">Класифікатор послуг та продуктів</h2>
-        </div>
-        <span class="section-points">18 балів (6 × 3)</span>
-      </div>
-      <p class="section-lead">Для кожної позиції визначте тип (фінансова послуга чи продукт), фінансовий напрям та установу, що її надає. Позиції перемішуються випадковим чином при кожному відкритті сторінки.</p>
-
-      <div class="classifier-list" id="task1-container"></div>
-    </section>
-
-    <!-- ЗАВДАННЯ 2 -->
-    <section class="section-block" aria-labelledby="task2-heading">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <span class="index-num">02</span>
-          <h2 class="section-title" id="task2-heading">Маршрутна карта цілей</h2>
-        </div>
-        <span class="section-points">9 балів (3 × 3)</span>
-      </div>
-      <p class="section-lead">Оцініть життєві ситуації: визначте вид фінансової цілі за строком, оберіть доцільні інструменти з переліку та стисло обґрунтуйте свій вибір.</p>
-
-      <div class="roadmap-grid" id="task2-container"></div>
-    </section>
-
-    <!-- ЗАВДАННЯ 3 -->
-    <section class="section-block" aria-labelledby="task3-heading">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <span class="index-num">03</span>
-          <h2 class="section-title" id="task3-heading">Аналіз МФО та 5 кроків фінансової незалежності</h2>
-        </div>
-        <span class="section-points">13 балів</span>
-      </div>
-
-      <!-- 3А: Кейс МФО -->
-      <div class="figure-card card-stack card-stack--lg">
-        <div>
-          <span class="dossier-pill">Частина А · Кейс МФО</span>
-          <h3 class="card-subheading">Розрахунок реальної вартості та ризиків мікропозики</h3>
+    <!-- Active Worksheet Container -->
+    <div id="worksheet-container">
+      <!-- Student Info -->
+      <section class="worksheet-section" aria-labelledby="heading-student">
+        <div class="section-title-row">
+          <span class="step-badge" aria-hidden="true">0</span>
+          <h2 id="heading-student">Дані учня</h2>
         </div>
 
-        <div class="mfo-banner">
-          <div class="mfo-facts">
-            <div class="mfo-fact">
-              <span class="mfo-fact-label">Сума позики (тіло)</span>
-              <span class="mfo-fact-val">1 500 грн</span>
-            </div>
-            <div class="mfo-fact">
-              <span class="mfo-fact-label">Денна ставка</span>
-              <span class="mfo-fact-val">2% на день</span>
-            </div>
-            <div class="mfo-fact">
-              <span class="mfo-fact-label">Строк користування</span>
-              <span class="mfo-fact-val">30 днів</span>
-            </div>
-            <div class="mfo-fact">
-              <span class="mfo-fact-label">Днів у році</span>
-              <span class="mfo-fact-val">365</span>
-            </div>
+        <div class="student-grid">
+          <div class="field-group" id="group-student-name">
+            <label class="field-label" for="student-name">Прізвище та ім’я (ПІБ)</label>
+            <input class="text-input" type="text" id="student-name" autocomplete="off" placeholder="Наприклад: Коваленко Максим">
+            <span class="field-error-text" id="err-student-name">Вкажіть прізвище та ім’я перед завершенням роботи.</span>
+          </div>
+
+          <div class="field-group" id="group-student-class">
+            <label class="field-label" for="student-class">Клас</label>
+            <input class="text-input" type="text" id="student-class" autocomplete="off" placeholder="Наприклад: 9-А">
+            <span class="field-error-text" id="err-student-class">Вкажіть ваш клас (наприклад, 9-А).</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task 1 -->
+      <section class="worksheet-section" aria-labelledby="heading-task1">
+        <div class="section-title-row">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <h2 id="heading-task1">Завдання 1. Класифікатор послуг та продуктів</h2>
+        </div>
+        <p class="section-desc">Для кожної позиції оберіть фінансовий напрям, визначте категорію (послуга чи продукт) та вкажіть відповідну фінансову установу. Рядки й варіанти автоматично перемішуються.</p>
+
+        <div class="table-wrap">
+          <table class="classifier-table">
+            <thead>
+              <tr>
+                <th scope="col">Назва позиції</th>
+                <th scope="col">Фінансовий напрям</th>
+                <th scope="col">Послуга / Продукт</th>
+                <th scope="col">Фінансова установа / Суб’єкт</th>
+              </tr>
+            </thead>
+            <tbody id="task1-tbody">
+              <!-- Populated and shuffled dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Task 2 -->
+      <section class="worksheet-section" aria-labelledby="heading-task2">
+        <div class="section-title-row">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <h2 id="heading-task2">Завдання 2. Маршрутна карта фінансових цілей</h2>
+        </div>
+        <p class="section-desc">Підберіть оптимальний фінансовий інструмент для досягнення кожної з трьох життєвих цілей залежно від горизонту планування.</p>
+
+        <div class="goals-grid" id="task2-goals-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Task 3 -->
+      <section class="worksheet-section" aria-labelledby="heading-task3">
+        <div class="section-title-row">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <h2 id="heading-task3">Завдання 3. Аналіз кейсу МФО та 5 кроків фінансової незалежності</h2>
+        </div>
+
+        <div class="inset">
+          <h3>Кейс: Швидка позика в МФО</h3>
+          <p class="section-desc">Споживач оформив мікрокредит у небанківській фінансовій установі (МФО) на умовах, наведених нижче. Розрахуйте реальну вартість позики за 30 днів та оцініть її особливості.</p>
+        </div>
+
+        <div class="mfo-facts-grid">
+          <div class="key-figure">
+            <div class="key-figure-label">Сума позики</div>
+            <div class="key-figure-val">1500 грн</div>
+          </div>
+          <div class="key-figure">
+            <div class="key-figure-label">Денна ставка</div>
+            <div class="key-figure-val">2% на день</div>
+          </div>
+          <div class="key-figure">
+            <div class="key-figure-label">Термін користування</div>
+            <div class="key-figure-val">30 днів</div>
           </div>
         </div>
 
-        <div class="mfo-grid">
+        <div class="calc-grid">
           <div class="field-group">
-            <label class="field-label" for="mfo-day1">Відсотки за 1 день (грн)</label>
-            <input class="input-control" type="number" id="mfo-day1" min="0" step="any" placeholder="Введіть число">
+            <label class="field-label" for="mfo-day1">Відсоток за 1 день (грн)</label>
+            <input class="text-input" type="number" step="any" id="mfo-day1" placeholder="Введіть число">
           </div>
           <div class="field-group">
             <label class="field-label" for="mfo-day30">Відсотки за 30 днів (грн)</label>
-            <input class="input-control" type="number" id="mfo-day30" min="0" step="any" placeholder="Введіть число">
+            <input class="text-input" type="number" step="any" id="mfo-day30" placeholder="Введіть число">
           </div>
           <div class="field-group">
             <label class="field-label" for="mfo-total30">Сума повернення за 30 днів (грн)</label>
-            <input class="input-control" type="number" id="mfo-total30" min="0" step="any" placeholder="Тіло + відсотки">
+            <input class="text-input" type="number" step="any" id="mfo-total30" placeholder="Введіть число">
           </div>
           <div class="field-group">
             <label class="field-label" for="mfo-apr">Реальна річна ставка (% річних)</label>
-            <input class="input-control" type="number" id="mfo-apr" min="0" step="any" placeholder="У % річних">
+            <input class="text-input" type="number" step="any" id="mfo-apr" placeholder="Введіть число">
           </div>
         </div>
 
-        <div class="mfo-open-grid">
-          <div class="field-group">
-            <label class="field-label" for="mfo-pros">Переваги МФО (чому позичальники звертаються саме туди?)</label>
-            <textarea class="textarea-control" id="mfo-pros" placeholder="Зазначте 2–3 основні переваги сервісів мікрокредитування…"></textarea>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="mfo-risks">Оцінка ризиків такої відсоткової ставки</label>
-            <textarea class="textarea-control" id="mfo-risks" placeholder="Опишіть фінансові наслідки та ризики для позичальника…"></textarea>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="mfo-nfu">«Підводні камені» небанківських фінансових установ (НФУ)</label>
-            <textarea class="textarea-control" id="mfo-nfu" placeholder="На що звертати увагу в договорах та умовах НФУ?"></textarea>
-          </div>
+        <div class="quiz-blocks" id="task3-quiz-container">
+          <!-- Populated dynamically with radio choices -->
         </div>
+
+        <div class="inset" style="margin-top: var(--space-md);">
+          <h3>5 кроків до фінансової незалежності</h3>
+          <p class="section-desc">Заповніть пропущені слова у кроках 1, 2 та 4. Кроки 3 і 5 наведено повністю для цілісності маршруту.</p>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-item">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div class="step-text">
+              <label for="step1-gap" style="font-weight:700;">Крок 1.</label>
+              Визначте свої фінансові цілі —
+              <input class="inline-gap-input inline-gap-input--wide" type="text" id="step1-gap" autocomplete="off" aria-label="Пропуск у кроці 1" placeholder="впишіть фразу">,
+              — оцініть їхню вартість та терміни реалізації.
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <div class="step-text">
+              <label for="step2-gap" style="font-weight:700;">Крок 2.</label>
+              Оцініть власні фінансові
+              <input class="inline-gap-input" type="text" id="step2-gap" autocomplete="off" aria-label="Пропуск у кроці 2" placeholder="впишіть слово">:
+              доходи, регулярні витрати, заощадження та наявні боргові зобов’язання.
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <div class="step-text">
+              <strong>Крок 3.</strong> Складіть особистий фінансовий план, сформуйте резервний фонд («подушку безпеки») та оберіть фінансові інструменти відповідно до терміну кожної цілі.
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge" aria-hidden="true">4</span>
+            <div class="step-text">
+              <label for="step4-gap" style="font-weight:700;">Крок 4.</label>
+              Перевіряйте надійність фінансової установи та наявність чинної ліцензії в реєстрі
+              <input class="inline-gap-input" type="text" id="step4-gap" autocomplete="off" aria-label="Пропуск у кроці 4" placeholder="впишіть регулятора">
+              перед укладенням будь-якого договору.
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-badge" aria-hidden="true">5</span>
+            <div class="step-text">
+              <strong>Крок 5.</strong> Систематично контролюйте виконання плану, переглядайте власний бюджет та уникайте імпульсивних позик із високими відсотками.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Submit Zone -->
+      <div class="submit-zone">
+        <div class="inset inset--error inline-notice" id="incomplete-notice" role="alert">
+          <p style="margin:0; font-weight:700;" id="incomplete-notice-text"></p>
+        </div>
+        <button type="button" class="button" id="finish-btn">Завершити</button>
+      </div>
+    </div>
+
+    <!-- Result Screen (ONLY 12-point score + Web3Forms diagnostic block) -->
+    <section class="result-screen" id="result-screen" aria-live="polite">
+      <div class="score-panel">
+        <div class="score-panel-kicker">Підсумкова оцінка (12-бальна шкала)</div>
+        <p class="score-panel-value" id="final-score-display">0 / 12</p>
       </div>
 
-      <!-- 3Б: 5 кроків фінансової незалежності -->
-      <div class="figure-card card-stack">
-        <div>
-          <span class="dossier-pill">Частина Б · Алгоритм дій</span>
-          <h3 class="card-subheading">5 кроків до фінансової незалежності</h3>
-          <p class="field-hint field-hint--flush">Заповніть пропущені слова у кроках 1, 2 та 4.</p>
-        </div>
-
-        <div class="steps-list">
-          <div class="step-item">
-            <span class="step-badge">1</span>
-            <div>
-              <p class="step-title">Крок 1. Сформулюйте фінансові цілі</p>
-              <p class="step-text">
-                Визначте чіткі цілі, встановіть вартість кожної та розподіліть їх за строком реалізації на
-                <label class="sr-only-label" for="step1-blank">Пропуск у Кроці 1</label>
-                <input class="inline-blank" type="text" id="step1-blank" autocomplete="off" placeholder="Впишіть 3 види цілей за строком">
-                цілі.
-              </p>
-            </div>
-          </div>
-
-          <div class="step-item">
-            <span class="step-badge">2</span>
-            <div>
-              <p class="step-title">Крок 2. Оцініть власний бюджет і можливості</p>
-              <p class="step-text">
-                Проаналізуйте доходи та витрати домогосподарства, щоб виявити вільні фінансові
-                <label class="sr-only-label" for="step2-blank">Пропуск у Кроці 2</label>
-                <input class="inline-blank" type="text" id="step2-blank" autocomplete="off" placeholder="Впишіть пропущене слово">
-                для регулярного заощадження.
-              </p>
-            </div>
-          </div>
-
-          <div class="step-item">
-            <span class="step-badge">3</span>
-            <div>
-              <p class="step-title">Крок 3. Створіть фінансову подушку безпеки</p>
-              <p class="step-text">Сформуйте резервний фонд у розмірі 3–6 місячних витрат на надійному й доступному рахунку перед тим, як обирати більш ризиковані інструменти.</p>
-            </div>
-          </div>
-
-          <div class="step-item">
-            <span class="step-badge">4</span>
-            <div>
-              <p class="step-title">Крок 4. Перевірте надійність фінансової установи</p>
-              <p class="step-text">
-                Перед оформленням будь-якого продукту перевірте чинну ліцензію установи в офіційному реєстрі
-                <label class="sr-only-label" for="step4-blank">Пропуск у Кроці 4</label>
-                <input class="inline-blank" type="text" id="step4-blank" autocomplete="off" placeholder="Абревіатура або повна назва регулятора">
-                та уважно вивчіть усі умови договору.
-              </p>
-            </div>
-          </div>
-
-          <div class="step-item">
-            <span class="step-badge">5</span>
-            <div>
-              <p class="step-title">Крок 5. Диверсифікуйте заощадження та переглядайте план</p>
-              <p class="step-text">Розподіляйте капітал між різними фінансовими інструментами для зниження ризиків та щороку коригуйте маршрут залежно від змін доходів і життєвих обставин.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Завершення та відправка -->
-    <section class="submit-panel" aria-labelledby="submit-heading">
-      <h2 class="sr-only-label" id="submit-heading">Завершення роботи</h2>
-
-      <div class="inline-alert inline-alert--error" id="form-error" role="alert"></div>
-
-      <div class="submit-actions">
-        <div>
-          <strong class="submit-title">Готові здати роботу?</strong>
-          <span class="field-hint">Перевірте ПІБ, клас і всі відповіді. У вас є лише одна спроба.</span>
-        </div>
-        <button type="button" class="btn btn--primary" id="submit-btn" onclick="submitWorksheet()">Завершити та надіслати результати</button>
-      </div>
-
-      <div class="result-box" id="result-box" aria-live="polite">
-        <div>
-          <div class="score-label">Ваш підсумковий бал</div>
-          <div class="score-value" id="final-score-display">0 / 40 балів</div>
-        </div>
-        <div class="email-status email-status--sending" id="email-status">Надсилання результатів учителю…</div>
-        <button type="button" class="btn btn--secondary is-hidden" id="retry-email-btn" onclick="retrySendEmail()">Повторити відправку результату</button>
+      <div class="diagnostic-box" id="send-diagnostic-box">
+        <p class="diagnostic-title" id="send-diagnostic-title">Надсилання результатів…</p>
+        <p class="diagnostic-detail" id="send-diagnostic-detail">Виконується передача звіту вчителю через Web3Forms.</p>
       </div>
     </section>
   </main>
@@ -1084,747 +894,763 @@
     (function () {
       'use strict';
 
-      const ATTEMPT_STORAGE_KEY = `fin_literacy_9_attempt_v1`;
-      const WEB3FORMS_ENDPOINT = `https://api.web3forms.com/submit`;
-      const WEB3FORMS_ACCESS_KEY = `7e65fa6a-616d-45f3-bcbf-8bd5236d38bd`;
+      const WEB3FORMS_KEY = `7e65fa6a-616d-45f3-bcbf-8bd5236d38bd`;
       const TEACHER_EMAIL = `infschool314@gmail.com`;
-      const MAX_SCORE = 40;
+      const WEB3FORMS_ENDPOINT = `https://api.web3forms.com/submit`;
 
-      /* --- ДАНІ ЗАВДАННЯ 1 (без пояснень під назвою) --- */
-      const TASK1_ITEMS = [
-        {
-          id: `t1_deposit`,
-          title: `Строковий банківський депозит`,
-          correctType: `Фінансовий продукт`,
-          correctDirection: `Залучення / Накопичення коштів`,
-          correctInstitution: `Банк`
-        },
-        {
-          id: `t1_mortgage`,
-          title: `Іпотечний кредит на житло`,
-          correctType: `Фінансовий продукт`,
-          correctDirection: `Кредитування`,
-          correctInstitution: `Банк`
-        },
-        {
-          id: `t1_npf`,
-          title: `Пенсійний рахунок у НПФ`,
-          correctType: `Фінансовий продукт`,
-          correctDirection: `Недержавне пенсійне забезпечення / Інвестування`,
-          correctInstitution: `Недержавний пенсійний фонд (НПФ)`
-        },
-        {
-          id: `t1_transfer`,
-          title: `Грошовий переказ з картки на картку`,
-          correctType: `Фінансова послуга`,
-          correctDirection: `Платіжні послуги`,
-          correctInstitution: `Банк або платіжна установа`
-        },
-        {
-          id: `t1_osago`,
-          title: `Автострахування (ОСЦПВ)`,
-          correctType: `Фінансова послуга`,
-          correctDirection: `Страхування`,
-          correctInstitution: `Страхова компанія`
-        },
-        {
-          id: `t1_credit_union`,
-          title: `Надання позики члену кредитної спілки`,
-          correctType: `Фінансова послуга`,
-          correctDirection: `Кредитування`,
-          correctInstitution: `Кредитна спілка`
-        }
+      // Task 1 data (no text descriptions under item titles)
+      const TASK1_DIRECTIONS = [
+        `Заощадження (депозитна діяльність)`,
+        `Кредитування`,
+        `Страхування`
       ];
 
-      const TYPE_OPTIONS = [
+      const TASK1_TYPES = [
         `Фінансова послуга`,
         `Фінансовий продукт`
       ];
 
-      const DIRECTION_OPTIONS = [
-        `Залучення / Накопичення коштів`,
-        `Кредитування`,
-        `Страхування`,
-        `Платіжні послуги`,
-        `Недержавне пенсійне забезпечення / Інвестування`
-      ];
-
-      const INSTITUTION_OPTIONS = [
+      const TASK1_INSTITUTIONS = [
         `Банк`,
-        `Банк або платіжна установа`,
         `Страхова компанія`,
-        `Кредитна спілка`,
-        `Недержавний пенсійний фонд (НПФ)`,
-        `Ломбард / МФО`
+        `Мікрофінансова організація (МФО)`,
+        `Ломбард`
       ];
 
-      /* --- ДАНІ ЗАВДАННЯ 2 (без змін, без запитань для роздумів) --- */
+      const TASK1_ITEMS = [
+        {
+          id: `t1_zaluchennya`,
+          label: `Залучення коштів`,
+          correctDirection: `Заощадження (депозитна діяльність)`,
+          correctType: `Фінансова послуга`,
+          correctInstitution: `Банк`
+        },
+        {
+          id: `t1_skarbnychka`,
+          label: `Скарбничка+`,
+          correctDirection: `Заощадження (депозитна діяльність)`,
+          correctType: `Фінансовий продукт`,
+          correctInstitution: `Банк`
+        },
+        {
+          id: `t1_ipoteka`,
+          label: `Іпотека`,
+          correctDirection: `Кредитування`,
+          correctType: `Фінансова послуга`,
+          correctInstitution: `Банк`
+        },
+        {
+          id: `t1_eoselya`,
+          label: `єОселя`,
+          correctDirection: `Кредитування`,
+          correctType: `Фінансовий продукт`,
+          correctInstitution: `Банк`
+        },
+        {
+          id: `t1_life_ins`,
+          label: `Страхування життя`,
+          correctDirection: `Страхування`,
+          correctType: `Фінансова послуга`,
+          correctInstitution: `Страхова компанія`
+        },
+        {
+          id: `t1_tourist_safe`,
+          label: `Туристична безпека`,
+          correctDirection: `Страхування`,
+          correctType: `Фінансовий продукт`,
+          correctInstitution: `Страхова компанія`
+        }
+      ];
+
+      // Task 2 data (NO justification text fields)
       const TASK2_INSTRUMENTS = [
-        `Картка з кешбеком`,
-        `Накопичувальний рахунок`,
-        `Банківський депозит`,
-        `Депозит у кредитній спілці`,
-        `НПФ`,
-        `Інвестиційний фонд`,
-        `Накопичувальне страхування`
+        `Короткостроковий банківський депозит (3–6 міс.) або накопичувальний рахунок`,
+        `Середньостроковий строковий депозит (1–2 роки) або ОВДП`,
+        `Довгострокові ОВДП, накопичувальне страхування життя або інвестиційний портфель`,
+        `Мікрокредит у МФО під щоденні відсотки`,
+        `Зберігання готівки вдома без нарахування відсотків`
       ];
 
-      const TASK2_CASES = [
+      const TASK2_GOALS = [
         {
-          id: `c_maxim`,
+          id: `t2_maksym`,
           person: `Максим`,
-          horizonLabel: `Термін: 6 місяців`,
-          description: `Максим планує за пів року придбати новий ноутбук для навчання. Йому важливо надійно зберегти гроші та мати швидкий доступ до суми наприкінці строку.`,
-          correctTerm: `Короткострокова (до 1 року)`,
-          validTools: [`Накопичувальний рахунок`, `Банківський депозит`, `Картка з кешбеком`],
-          invalidTools: [`НПФ`, `Накопичувальне страхування`, `Інвестиційний фонд`],
-          keySummary: `Короткострокова; інструменти: Накопичувальний рахунок / короткостроковий Банківський депозит / Картка з кешбеком (висока ліквідність, низький ризик)`
+          horizon: `6 міс.`,
+          title: `Короткострокова фінансова ціль`,
+          correct: `Короткостроковий банківський депозит (3–6 міс.) або накопичувальний рахунок`
         },
         {
-          id: `c_olena`,
+          id: `t2_olena`,
           person: `Олена`,
-          horizonLabel: `Термін: 2 роки`,
-          description: `Олена збирає кошти на оплату мовних курсів і стажування за кордоном через 2 роки. Вона прагне захистити накопичення від інфляції та отримати фіксований дохід.`,
-          correctTerm: `Середньострокова (1–3 роки)`,
-          validTools: [`Банківський депозит`, `Депозит у кредитній спілці`, `Накопичувальний рахунок`],
-          invalidTools: [`НПФ`],
-          keySummary: `Середньострокова; інструменти: Банківський депозит / Депозит у кредитній спілці (захист від інфляції та помірна дохідність)`
+          horizon: `2 роки`,
+          title: `Середньострокова фінансова ціль`,
+          correct: `Середньостроковий строковий депозит (1–2 роки) або ОВДП`
         },
         {
-          id: `c_denys_parents`,
+          id: `t2_denys_parents`,
           person: `Батьки Дениса`,
-          horizonLabel: `Термін: 6 років`,
-          description: `Батьки Дениса формують цільовий капітал на майбутню вищу освіту сина, який вступатиме до університету через 6 років.`,
-          correctTerm: `Довгострокова (понад 3 роки)`,
-          validTools: [`Інвестиційний фонд`, `Накопичувальне страхування`, `НПФ`, `Банківський депозит`],
-          invalidTools: [`Картка з кешбеком`],
-          keySummary: `Довгострокова; інструменти: Інвестиційний фонд / Накопичувальне страхування / НПФ / довгостроковий Банківський депозит (примноження капіталу на довгому горизонті)`
+          horizon: `6 років`,
+          title: `Довгострокова фінансова ціль`,
+          correct: `Довгострокові ОВДП, накопичувальне страхування життя або інвестиційний портфель`
         }
       ];
 
-      const TERM_OPTIONS = [
-        `Короткострокова (до 1 року)`,
-        `Середньострокова (1–3 роки)`,
-        `Довгострокова (понад 3 роки)`
+      // Task 3 qualitative radio tests
+      const TASK3_QUIZ = [
+        {
+          id: `mfo_pros`,
+          legend: `Переваги МФО (оберіть один точний варіант)`,
+          correct: `Швидке оформлення онлайн (10–15 хв), мінімальний пакет документів (паспорт, ІПН) та високий відсоток схвалення`,
+          options: [
+            `Швидке оформлення онлайн (10–15 хв), мінімальний пакет документів (паспорт, ІПН) та високий відсоток схвалення`,
+            `Найнижча на ринку відсоткова ставка та відсутність будь-яких комісій`,
+            `Державні гарантії повернення коштів на рівні банківських вкладів`,
+            `Безкоштовне користування коштами протягом усього календарного року`
+          ]
+        },
+        {
+          id: `mfo_risks`,
+          legend: `Оцінка ризиків мікрокредитування (оберіть один точний варіант)`,
+          correct: `Надвисока вартість кредиту (60% переплати за 30 днів, 730% річних) та ризик потрапити у «боргову яму» через пеню`,
+          options: [
+            `Надвисока вартість кредиту (60% переплати за 30 днів, 730% річних) та ризик потрапити у «боргову яму» через пеню`,
+            `Ризик втратити власні депозитні заощадження через перевірку доходів`,
+            `Обов’язкова застава нерухомого майна при оформленні позики на 1500 грн`,
+            `Повна відсутність фінансових ризиків за умови автоматичної пролонгації`
+          ]
+        },
+        {
+          id: `mfo_pitfalls`,
+          legend: `Підводні камені НФУ (небанківських фінансових установ)`,
+          correct: `Маскування річної ставки під щоденну («лише 2%»), приховані комісії, агресивні штрафи при простроченні та передача боргу колекторам`,
+          options: [
+            `Маскування річної ставки під щоденну («лише 2%»), приховані комісії, агресивні штрафи при простроченні та передача боргу колекторам`,
+            `Надмірно тривалий розгляд заявки (понад 14 робочих днів) та аудит доходів`,
+            `Заборона на дострокове погашення позики протягом перших 5 років`,
+            `Обов’язкове відкриття зарплатного рахунку в державному банку`
+          ]
+        }
       ];
 
-      let shuffledTask1 = [];
       let tabSwitches = 0;
-      let isLocked = false;
-      let lastSwitchTime = 0;
+      let lastBlurStamp = 0;
+      let isSubmitted = false;
+      let confirmArmed = false;
 
-      /* --- Fisher-Yates Shuffle --- */
-      function shuffleArray(arr) {
-        const copy = arr.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          const temp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = temp;
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
         }
-        return copy;
+        return arr;
       }
 
-      /* --- Відображення Завдання 1 (позиції випадково перемішані, поля порожні) --- */
+      function createSelect(id, ariaLabel, options) {
+        const select = document.createElement(`select`);
+        select.className = `select-input`;
+        select.id = id;
+        select.setAttribute(`aria-label`, ariaLabel);
+
+        const emptyOpt = document.createElement(`option`);
+        emptyOpt.value = ``;
+        emptyOpt.textContent = `-- Оберіть --`;
+        select.appendChild(emptyOpt);
+
+        const shuffled = shuffleArray(options);
+        for (let i = 0; i < shuffled.length; i++) {
+          const opt = document.createElement(`option`);
+          opt.value = shuffled[i];
+          opt.textContent = shuffled[i];
+          select.appendChild(opt);
+        }
+        return select;
+      }
+
       function renderTask1() {
-        const container = document.getElementById(`task1-container`);
-        if (!container) return;
+        const tbody = document.getElementById(`task1-tbody`);
+        if (!tbody) return;
+        tbody.innerHTML = ``;
 
-        shuffledTask1 = shuffleArray(TASK1_ITEMS);
-        const typeOptsHtml = [`<option value="">-- Обирайте --</option>`]
-          .concat(TYPE_OPTIONS.map((o) => `<option value="${o}">${o}</option>`))
-          .join(``);
-        const dirOptsHtml = [`<option value="">-- Обирайте --</option>`]
-          .concat(DIRECTION_OPTIONS.map((o) => `<option value="${o}">${o}</option>`))
-          .join(``);
-        const instOptsHtml = [`<option value="">-- Обирайте --</option>`]
-          .concat(INSTITUTION_OPTIONS.map((o) => `<option value="${o}">${o}</option>`))
-          .join(``);
+        const shuffledItems = shuffleArray(TASK1_ITEMS);
+        for (let i = 0; i < shuffledItems.length; i++) {
+          const item = shuffledItems[i];
+          const tr = document.createElement(`tr`);
+          tr.dataset.itemId = item.id;
 
-        container.innerHTML = shuffledTask1.map((item, idx) => `
-          <div class="classifier-row" data-item-id="${item.id}">
-            <div class="item-name-box">
-              <span class="item-order">0${idx + 1}</span>
-              <span class="item-title">${item.title}</span>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="${item.id}_type">Послуга / Продукт</label>
-              <select class="select-control" id="${item.id}_type">${typeOptsHtml}</select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="${item.id}_dir">Фінансовий напрям</label>
-              <select class="select-control" id="${item.id}_dir">${dirOptsHtml}</select>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="${item.id}_inst">Фінансова установа / Суб'єкт</label>
-              <select class="select-control" id="${item.id}_inst">${instOptsHtml}</select>
-            </div>
-          </div>
-        `).join(``);
+          const tdName = document.createElement(`td`);
+          tdName.className = `item-name-cell`;
+          tdName.textContent = item.label;
+          tr.appendChild(tdName);
+
+          const tdDir = document.createElement(`td`);
+          tdDir.setAttribute(`data-label`, `Фінансовий напрям`);
+          tdDir.appendChild(createSelect(`${item.id}_dir`, `${item.label} — Фінансовий напрям`, TASK1_DIRECTIONS));
+          tr.appendChild(tdDir);
+
+          const tdType = document.createElement(`td`);
+          tdType.setAttribute(`data-label`, `Послуга / Продукт`);
+          tdType.appendChild(createSelect(`${item.id}_type`, `${item.label} — Послуга або Продукт`, TASK1_TYPES));
+          tr.appendChild(tdType);
+
+          const tdInst = document.createElement(`td`);
+          tdInst.setAttribute(`data-label`, `Фінансова установа / Суб’єкт`);
+          tdInst.appendChild(createSelect(`${item.id}_inst`, `${item.label} — Фінансова установа або Суб’єкт`, TASK1_INSTITUTIONS));
+          tr.appendChild(tdInst);
+
+          tbody.appendChild(tr);
+        }
       }
 
-      /* --- Відображення Завдання 2 (поля порожні, без запитань для роздумів) --- */
       function renderTask2() {
-        const container = document.getElementById(`task2-container`);
+        const grid = document.getElementById(`task2-goals-grid`);
+        if (!grid) return;
+        grid.innerHTML = ``;
+
+        for (let i = 0; i < TASK2_GOALS.length; i++) {
+          const goal = TASK2_GOALS[i];
+          const card = document.createElement(`div`);
+          card.className = `goal-panel`;
+
+          const topBlock = document.createElement(`div`);
+          const meta = document.createElement(`div`);
+          meta.className = `goal-meta`;
+
+          const personEl = document.createElement(`span`);
+          personEl.className = `goal-person`;
+          personEl.textContent = goal.person;
+
+          const horizonEl = document.createElement(`span`);
+          horizonEl.className = `goal-horizon`;
+          horizonEl.textContent = goal.horizon;
+
+          meta.appendChild(personEl);
+          meta.appendChild(horizonEl);
+
+          const titleEl = document.createElement(`p`);
+          titleEl.style.margin = `var(--space-sm) 0 0 0`;
+          titleEl.style.color = `var(--on-surface-variant)`;
+          titleEl.textContent = goal.title;
+
+          topBlock.appendChild(meta);
+          topBlock.appendChild(titleEl);
+
+          const field = document.createElement(`div`);
+          field.className = `field-group`;
+
+          const label = document.createElement(`label`);
+          label.className = `field-label`;
+          label.setAttribute(`for`, goal.id);
+          label.textContent = `Відповідний фінансовий інструмент`;
+
+          const select = createSelect(goal.id, `${goal.person} (${goal.horizon}) — інструмент`, TASK2_INSTRUMENTS);
+
+          field.appendChild(label);
+          field.appendChild(select);
+
+          card.appendChild(topBlock);
+          card.appendChild(field);
+          grid.appendChild(card);
+        }
+      }
+
+      function renderTask3Quiz() {
+        const container = document.getElementById(`task3-quiz-container`);
         if (!container) return;
+        container.innerHTML = ``;
 
-        const termOptsHtml = [`<option value="">-- Оберіть вид цілі --</option>`]
-          .concat(TERM_OPTIONS.map((o) => `<option value="${o}">${o}</option>`))
-          .join(``);
+        for (let i = 0; i < TASK3_QUIZ.length; i++) {
+          const q = TASK3_QUIZ[i];
+          const fieldset = document.createElement(`fieldset`);
+          fieldset.className = `quiz-fieldset`;
 
-        container.innerHTML = TASK2_CASES.map((c) => {
-          const checksHtml = TASK2_INSTRUMENTS.map((tool, i) => `
-            <label class="check-chip" for="${c.id}_tool_${i}">
-              <input type="checkbox" id="${c.id}_tool_${i}" name="${c.id}_tools" value="${tool}">
-              <span>${tool}</span>
-            </label>
-          `).join(``);
+          const legend = document.createElement(`legend`);
+          legend.className = `quiz-legend`;
+          legend.textContent = q.legend;
+          fieldset.appendChild(legend);
 
-          return `
-            <article class="case-card">
-              <div class="case-head">
-                <span class="case-horizon">${c.horizonLabel}</span>
-                <h3 class="case-title">${c.person}</h3>
-                <p class="case-desc">${c.description}</p>
-              </div>
+          const radioList = document.createElement(`div`);
+          radioList.className = `radio-list`;
 
-              <div class="field-group">
-                <label class="field-label" for="${c.id}_term">Вид цілі за строком</label>
-                <select class="select-control" id="${c.id}_term">${termOptsHtml}</select>
-              </div>
+          const shuffledOpts = shuffleArray(q.options);
+          for (let j = 0; j < shuffledOpts.length; j++) {
+            const optText = shuffledOpts[j];
+            const label = document.createElement(`label`);
+            label.className = `radio-option`;
 
-              <div class="field-group">
-                <span class="field-label">Допустимі фінансові інструменти</span>
-                <div class="tools-checklist">${checksHtml}</div>
-              </div>
+            const input = document.createElement(`input`);
+            input.type = `radio`;
+            input.name = q.id;
+            input.value = optText;
 
-              <div class="field-group">
-                <label class="field-label" for="${c.id}_reason">Коротке обґрунтування вибору</label>
-                <textarea class="textarea-control" id="${c.id}_reason" placeholder="Поясніть, чому обрані інструменти підходять для цього терміну…"></textarea>
-              </div>
-            </article>
-          `;
-        }).join(``);
-      }
+            const span = document.createElement(`span`);
+            span.textContent = optText;
 
-      /* --- Захист від списування --- */
-      function showShieldNotice(msg) {
-        const box = document.getElementById(`shield-notice`);
-        if (!box) return;
-        box.textContent = msg;
-        box.classList.add(`is-visible`);
-        clearTimeout(box._hideTimer);
-        box._hideTimer = setTimeout(() => {
-          box.classList.remove(`is-visible`);
-        }, 3500);
-      }
-
-      function setupAntiCheat() {
-        document.addEventListener(`contextmenu`, (e) => {
-          e.preventDefault();
-          showShieldNotice(`Контекстне меню вимкнено на час виконання роботи.`);
-        });
-
-        document.addEventListener(`copy`, (e) => {
-          e.preventDefault();
-          showShieldNotice(`Копіювання тексту заборонено правилами тестування.`);
-        });
-
-        document.addEventListener(`cut`, (e) => {
-          e.preventDefault();
-        });
-
-        document.addEventListener(`selectstart`, (e) => {
-          const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : ``;
-          if (tag !== `INPUT` && tag !== `TEXTAREA` && tag !== `SELECT`) {
-            e.preventDefault();
+            label.appendChild(input);
+            label.appendChild(span);
+            radioList.appendChild(label);
           }
-        });
 
-        document.addEventListener(`keydown`, (e) => {
-          const key = (e.key || ``).toLowerCase();
-          const mod = e.ctrlKey || e.metaKey;
-          const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : ``;
-          const inInput = tag === `INPUT` || tag === `TEXTAREA`;
-
-          if (e.key === `F12` || (mod && e.shiftKey && (key === `i` || key === `j` || key === `c`))) {
-            e.preventDefault();
-            showShieldNotice(`Інструменти розробника заблоковані під час роботи.`);
-            return;
-          }
-          if (mod && (key === `u` || key === `s` || key === `p`)) {
-            e.preventDefault();
-            showShieldNotice(`Ця гаряча клавіша заблокована під час тестування.`);
-            return;
-          }
-          if (mod && key === `c`) {
-            e.preventDefault();
-            showShieldNotice(`Комбінацію Ctrl+C заблоковано.`);
-            return;
-          }
-          if (mod && key === `a` && !inInput) {
-            e.preventDefault();
-          }
-        });
-
-        function recordTabSwitch() {
-          if (isLocked) return;
-          const now = Date.now();
-          if (now - lastSwitchTime < 600) return;
-          lastSwitchTime = now;
-          tabSwitches += 1;
-          updateTabCounterUI();
-        }
-
-        document.addEventListener(`visibilitychange`, () => {
-          if (document.hidden) {
-            recordTabSwitch();
-          }
-        });
-
-        window.addEventListener(`blur`, () => {
-          if (!isLocked && document.visibilityState === `visible`) {
-            recordTabSwitch();
-          }
-        });
-      }
-
-      function updateTabCounterUI() {
-        const countEl = document.getElementById(`tab-switch-count`);
-        const badgeEl = document.getElementById(`tab-counter-badge`);
-        if (countEl) countEl.textContent = String(tabSwitches);
-        if (badgeEl && tabSwitches > 0) {
-          badgeEl.classList.add(`integrity-badge--warn`);
+          fieldset.appendChild(radioList);
+          container.appendChild(fieldset);
         }
       }
 
-      /* --- Збереження 1 спроби (notebookAppApi + браузерне сховище для автономної роботи) --- */
-      function getBrowserStore() {
+      function normalizeText(val) {
+        return String(val || ``)
+          .trim()
+          .toLowerCase()
+          .replace(/[\u2013\u2014\u2212]/g, `-`)
+          .replace(/\s+/g, ` `);
+      }
+
+      function checkStep1Answer(raw) {
+        const norm = normalizeText(raw).replace(/\s*-\s*/g, `-`).replace(/\s*,\s*/g, `, `);
+        const accepted = [
+          `коротко-, середньо- та довгострокові`,
+          `коротко-, середньо- і довгострокові`,
+          `коротко, середньо та довгострокові`,
+          `коротко, середньо і довгострокові`,
+          `коротко-, середньо та довгострокові`
+        ];
+        return accepted.indexOf(norm) !== -1;
+      }
+
+      function checkStep2Answer(raw) {
+        return normalizeText(raw) === `ресурси`;
+      }
+
+      function checkStep4Answer(raw) {
+        const norm = normalizeText(raw);
+        return norm === `нбу` || norm === `національного банку україни` || norm === `національний банк україни`;
+      }
+
+      function parseNumericValue(raw) {
+        const cleaned = String(raw || ``).trim().replace(`,`, `.`).replace(/[^\d.-]/g, ``);
+        if (!cleaned) return NaN;
+        return Number(cleaned);
+      }
+
+      function evaluateWorksheet() {
+        const reportLines = [];
+
+        // Task 1: 18 sub-items -> total 4 points
+        let t1Correct = 0;
+        reportLines.push(`=== ЗАВДАННЯ 1 (Класифікатор, 4 бали) ===`);
+        for (let i = 0; i < TASK1_ITEMS.length; i++) {
+          const item = TASK1_ITEMS[i];
+          const dirEl = document.getElementById(`${item.id}_dir`);
+          const typeEl = document.getElementById(`${item.id}_type`);
+          const instEl = document.getElementById(`${item.id}_inst`);
+
+          const dirVal = dirEl ? dirEl.value : ``;
+          const typeVal = typeEl ? typeEl.value : ``;
+          const instVal = instEl ? instEl.value : ``;
+
+          const dirOk = dirVal === item.correctDirection;
+          const typeOk = typeVal === item.correctType;
+          const instOk = instVal === item.correctInstitution;
+
+          if (dirOk) t1Correct++;
+          if (typeOk) t1Correct++;
+          if (instOk) t1Correct++;
+
+          reportLines.push(`Позиція «${item.label}»:`);
+          reportLines.push(`  - Напрям: [${dirOk ? `+` : `-`}] Надано: "${dirVal || `не обрано`}" | Ключ: "${item.correctDirection}"`);
+          reportLines.push(`  - Послуга/Продукт: [${typeOk ? `+` : `-`}] Надано: "${typeVal || `не обрано`}" | Ключ: "${item.correctType}"`);
+          reportLines.push(`  - Установа/Суб’єкт: [${instOk ? `+` : `-`}] Надано: "${instVal || `не обрано`}" | Ключ: "${item.correctInstitution}"`);
+        }
+
+        // Task 2: 3 goals -> 3 points (1 pt each)
+        let t2Correct = 0;
+        reportLines.push(``);
+        reportLines.push(`=== ЗАВДАННЯ 2 (Маршрутна карта цілей, 3 бали) ===`);
+        for (let i = 0; i < TASK2_GOALS.length; i++) {
+          const goal = TASK2_GOALS[i];
+          const el = document.getElementById(goal.id);
+          const val = el ? el.value : ``;
+          const ok = val === goal.correct;
+          if (ok) t2Correct++;
+          reportLines.push(`- ${goal.person} (${goal.horizon}): [${ok ? `+` : `-`}] Надано: "${val || `не обрано`}" | Ключ: "${goal.correct}"`);
+        }
+
+        // Task 3A Calculations: 4 items -> 2 points (0.5 each)
+        const calcSpecs = [
+          { id: `mfo-day1`, label: `Відсоток за 1 день (грн)`, expected: 30 },
+          { id: `mfo-day30`, label: `Відсотки за 30 днів (грн)`, expected: 900 },
+          { id: `mfo-total30`, label: `Сума повернення за 30 днів (грн)`, expected: 2400 },
+          { id: `mfo-apr`, label: `Реальна річна ставка (% річних)`, expected: 730 }
+        ];
+        let t3CalcCorrect = 0;
+        reportLines.push(``);
+        reportLines.push(`=== ЗАВДАННЯ 3А (Розрахунки кейсу МФО, 2 бали) ===`);
+        for (let i = 0; i < calcSpecs.length; i++) {
+          const spec = calcSpecs[i];
+          const el = document.getElementById(spec.id);
+          const rawVal = el ? el.value.trim() : ``;
+          const numVal = parseNumericValue(rawVal);
+          const ok = !isNaN(numVal) && Math.abs(numVal - spec.expected) < 0.01;
+          if (ok) t3CalcCorrect++;
+          reportLines.push(`- ${spec.label}: [${ok ? `+` : `-`}] Надано: "${rawVal || `порожньо`}" | Ключ: "${spec.expected}"`);
+        }
+
+        // Task 3A Radio Quiz: 3 items -> 1.5 points (0.5 each)
+        let t3QuizCorrect = 0;
+        reportLines.push(``);
+        reportLines.push(`=== ЗАВДАННЯ 3А (Аналіз МФО та НФУ, 1.5 бала) ===`);
+        for (let i = 0; i < TASK3_QUIZ.length; i++) {
+          const q = TASK3_QUIZ[i];
+          const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+          const val = checked ? checked.value : ``;
+          const ok = val === q.correct;
+          if (ok) t3QuizCorrect++;
+          reportLines.push(`- ${q.legend}: [${ok ? `+` : `-`}] Надано: "${val || `не обрано`}" | Ключ: "${q.correct}"`);
+        }
+
+        // Task 3B 5 Steps gaps: 3 gaps -> 1.5 points (0.5 each)
+        const s1El = document.getElementById(`step1-gap`);
+        const s2El = document.getElementById(`step2-gap`);
+        const s4El = document.getElementById(`step4-gap`);
+
+        const s1Val = s1El ? s1El.value.trim() : ``;
+        const s2Val = s2El ? s2El.value.trim() : ``;
+        const s4Val = s4El ? s4El.value.trim() : ``;
+
+        const s1Ok = checkStep1Answer(s1Val);
+        const s2Ok = checkStep2Answer(s2Val);
+        const s4Ok = checkStep4Answer(s4Val);
+
+        let t3StepsCorrect = 0;
+        if (s1Ok) t3StepsCorrect++;
+        if (s2Ok) t3StepsCorrect++;
+        if (s4Ok) t3StepsCorrect++;
+
+        reportLines.push(``);
+        reportLines.push(`=== ЗАВДАННЯ 3Б (5 кроків фінансової незалежності, 1.5 бала) ===`);
+        reportLines.push(`- Крок 1 (цілі): [${s1Ok ? `+` : `-`}] Надано: "${s1Val || `порожньо`}" | Ключ: "коротко-, середньо- та довгострокові"`);
+        reportLines.push(`- Крок 2: [${s2Ok ? `+` : `-`}] Надано: "${s2Val || `порожньо`}" | Ключ: "ресурси"`);
+        reportLines.push(`- Крок 4: [${s4Ok ? `+` : `-`}] Надано: "${s4Val || `порожньо`}" | Ключ: "НБУ / Національного банку України"`);
+
+        const rawScore =
+          (t1Correct / 18) * 4 +
+          t2Correct * 1 +
+          t3CalcCorrect * 0.5 +
+          t3QuizCorrect * 0.5 +
+          t3StepsCorrect * 0.5;
+
+        const finalGrade = Math.min(12, Math.max(0, Math.round(rawScore)));
+
+        return {
+          finalGrade: finalGrade,
+          rawScore: Number(rawScore.toFixed(2)),
+          breakdownText: reportLines.join(`\n`)
+        };
+      }
+
+      function countUnansweredFields() {
+        let missing = 0;
+        for (let i = 0; i < TASK1_ITEMS.length; i++) {
+          const item = TASK1_ITEMS[i];
+          const d = document.getElementById(`${item.id}_dir`);
+          const t = document.getElementById(`${item.id}_type`);
+          const ins = document.getElementById(`${item.id}_inst`);
+          if (!d || !d.value) missing++;
+          if (!t || !t.value) missing++;
+          if (!ins || !ins.value) missing++;
+        }
+        for (let i = 0; i < TASK2_GOALS.length; i++) {
+          const g = document.getElementById(TASK2_GOALS[i].id);
+          if (!g || !g.value) missing++;
+        }
+        const calcIds = [`mfo-day1`, `mfo-day30`, `mfo-total30`, `mfo-apr`, `step1-gap`, `step2-gap`, `step4-gap`];
+        for (let i = 0; i < calcIds.length; i++) {
+          const el = document.getElementById(calcIds[i]);
+          if (!el || !el.value.trim()) missing++;
+        }
+        for (let i = 0; i < TASK3_QUIZ.length; i++) {
+          if (!document.querySelector(`input[name="${TASK3_QUIZ[i].id}"]:checked`)) missing++;
+        }
+        return missing;
+      }
+
+      function showResultScreen(score, statusType, statusTitle, statusDetail) {
+        const ws = document.getElementById(`worksheet-container`);
+        const res = document.getElementById(`result-screen`);
+        const scoreEl = document.getElementById(`final-score-display`);
+        const diagBox = document.getElementById(`send-diagnostic-box`);
+        const diagTitle = document.getElementById(`send-diagnostic-title`);
+        const diagDetail = document.getElementById(`send-diagnostic-detail`);
+
+        if (ws) ws.classList.add(`hidden`);
+        if (res) res.classList.add(`is-visible`);
+        if (scoreEl) scoreEl.textContent = `${score} / 12`;
+
+        if (diagBox) {
+          diagBox.classList.remove(`diagnostic-box--success`, `diagnostic-box--error`);
+          if (statusType === `success`) {
+            diagBox.classList.add(`diagnostic-box--success`);
+          } else if (statusType === `error`) {
+            diagBox.classList.add(`diagnostic-box--error`);
+          }
+        }
+        if (diagTitle) diagTitle.textContent = statusTitle;
+        if (diagDetail) diagDetail.textContent = statusDetail;
+      }
+
+      async function saveAttemptLock(record) {
         try {
-          const prop = [`local`, `Storage`].join(``);
-          return window[prop] || null;
-        } catch (err) {
-          return null;
-        }
-      }
-
-      function readLocalAttempt() {
-        try {
-          const store = getBrowserStore();
-          if (!store) return null;
-          const raw = store.getItem(ATTEMPT_STORAGE_KEY);
-          if (!raw) return null;
-          return JSON.parse(raw);
-        } catch (err) {
-          return null;
-        }
-      }
-
-      function writeLocalAttempt(record) {
-        try {
-          const store = getBrowserStore();
-          if (!store) return;
-          store.setItem(ATTEMPT_STORAGE_KEY, JSON.stringify(record));
-        } catch (err) {
-          /* ignore storage quota or sandbox restrictions */
-        }
-      }
-
-      async function saveAttemptState(record) {
-        writeLocalAttempt(record);
-        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-          try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
             await window.notebookAppApi.setAppState(record);
-          } catch (err) {
-            /* ignore shim error */
           }
+        } catch (err) {
+          // Ignore shim error outside host
         }
       }
 
-      async function loadAttemptState() {
-        const localRecord = readLocalAttempt();
-        if (localRecord && localRecord.submitted) {
-          return localRecord;
-        }
-        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-          try {
-            const shimRecord = await window.notebookAppApi.getAppState();
-            if (shimRecord && shimRecord.submitted) {
-              return shimRecord;
+      async function loadAttemptLock() {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+            const state = await window.notebookAppApi.getAppState();
+            if (state && state.submitted) {
+              return state;
             }
-          } catch (err) {
-            /* ignore shim error */
           }
+        } catch (err) {
+          // Ignore state load error
         }
         return null;
       }
 
-      function lockWorksheetUI(record) {
-        isLocked = true;
-        const root = document.getElementById(`worksheet-root`);
-        if (root) {
-          const controls = root.querySelectorAll(`input, select, textarea, button`);
-          controls.forEach((el) => {
-            el.disabled = true;
-          });
-        }
+      async function handleFinishClick() {
+        if (isSubmitted) return;
 
-        const attemptBadge = document.getElementById(`attempt-badge`);
-        if (attemptBadge) {
-          attemptBadge.innerHTML = `Спроба: <strong>використана</strong>`;
-          attemptBadge.classList.add(`integrity-badge--warn`);
-        }
+        const nameInput = document.getElementById(`student-name`);
+        const classInput = document.getElementById(`student-class`);
+        const nameGroup = document.getElementById(`group-student-name`);
+        const classGroup = document.getElementById(`group-student-class`);
+        const noticeEl = document.getElementById(`incomplete-notice`);
+        const noticeTextEl = document.getElementById(`incomplete-notice-text`);
+        const finishBtn = document.getElementById(`finish-btn`);
 
-        const submitBtn = document.getElementById(`submit-btn`);
-        if (submitBtn) {
-          submitBtn.textContent = `Роботу завершено`;
-          submitBtn.disabled = true;
-        }
+        const studentName = nameInput ? nameInput.value.trim() : ``;
+        const studentClass = classInput ? classInput.value.trim() : ``;
 
-        if (record && typeof record.tabSwitches === `number`) {
-          tabSwitches = record.tabSwitches;
-          updateTabCounterUI();
-        }
-
-        const resultBox = document.getElementById(`result-box`);
-        const scoreEl = document.getElementById(`final-score-display`);
-        const statusEl = document.getElementById(`email-status`);
-
-        if (scoreEl && record) {
-          scoreEl.textContent = `${record.score} / ${MAX_SCORE} балів`;
-        }
-        if (resultBox) {
-          resultBox.classList.add(`is-visible`);
-        }
-        if (statusEl && record && record.emailStatus) {
-          applyEmailStatus(record.emailStatus, record.emailStatusMessage);
-        }
-      }
-
-      function applyEmailStatus(statusType, message) {
-        const statusEl = document.getElementById(`email-status`);
-        const retryBtn = document.getElementById(`retry-email-btn`);
-        if (statusEl) {
-          statusEl.className = `email-status`;
-          if (statusType === `success`) {
-            statusEl.classList.add(`email-status--success`);
-          } else if (statusType === `error`) {
-            statusEl.classList.add(`email-status--error`);
+        let identityValid = true;
+        if (nameGroup) {
+          if (!studentName) {
+            nameGroup.classList.add(`field-group--error`);
+            identityValid = false;
           } else {
-            statusEl.classList.add(`email-status--sending`);
+            nameGroup.classList.remove(`field-group--error`);
           }
-          statusEl.textContent = message;
         }
-        if (retryBtn) {
-          if (statusType === `error`) {
-            retryBtn.classList.remove(`is-hidden`);
-            retryBtn.disabled = false;
+        if (classGroup) {
+          if (!studentClass) {
+            classGroup.classList.add(`field-group--error`);
+            identityValid = false;
           } else {
-            retryBtn.classList.add(`is-hidden`);
-            retryBtn.disabled = true;
+            classGroup.classList.remove(`field-group--error`);
           }
         }
-      }
 
-      /* --- Оцінювання відповідей та формування звіту для вчителя --- */
-      function normalizeText(val) {
-        return String(val || ``)
-          .toLowerCase()
-          .replace(/['’`"]/g, ``)
-          .replace(/\s+/g, ` `)
-          .trim();
-      }
-
-      function includesAnyKeyword(text, keywords) {
-        const norm = normalizeText(text);
-        if (!norm) return false;
-        return keywords.some((kw) => norm.includes(kw));
-      }
-
-      function evaluateWorksheet(studentName, studentClass) {
-        let totalScore = 0;
-        const lines = [];
-
-        lines.push(`=== РЕЗУЛЬТАТИ ВЕБ-АРКУША: ФІНАНСОВА ГРАМОТНІСТЬ (9 КЛАС) ===`);
-        lines.push(`ПІБ учня: ${studentName}`);
-        lines.push(`Клас: ${studentClass}`);
-        lines.push(`Перемикань вкладок: ${tabSwitches}`);
-        lines.push(``);
-
-        /* --- ЗАВДАННЯ 1 --- */
-        let task1Score = 0;
-        lines.push(`--- ЗАВДАННЯ 1. КЛАСИФІКАТОР ПОСЛУГ ТА ПРОДУКТІВ (макс. 18 балів) ---`);
-        shuffledTask1.forEach((item, idx) => {
-          const typeEl = document.getElementById(`${item.id}_type`);
-          const dirEl = document.getElementById(`${item.id}_dir`);
-          const instEl = document.getElementById(`${item.id}_inst`);
-
-          const uType = typeEl ? typeEl.value : ``;
-          const uDir = dirEl ? dirEl.value : ``;
-          const uInst = instEl ? instEl.value : ``;
-
-          let itemPts = 0;
-          if (uType === item.correctType) itemPts += 1;
-          if (uDir === item.correctDirection) itemPts += 1;
-          if (uInst === item.correctInstitution) itemPts += 1;
-          task1Score += itemPts;
-
-          lines.push(`${idx + 1}. ${item.title} [${itemPts}/3 б.]`);
-          lines.push(`   • Тип: учень — "${uType || 'не обрано'}" | ключ — "${item.correctType}"`);
-          lines.push(`   • Фінансовий напрям: учень — "${uDir || 'не обрано'}" | ключ — "${item.correctDirection}"`);
-          lines.push(`   • Установа/суб'єкт: учень — "${uInst || 'не обрано'}" | ключ — "${item.correctInstitution}"`);
-        });
-        totalScore += task1Score;
-        lines.push(`Разом за Завдання 1: ${task1Score} / 18 балів`);
-        lines.push(``);
-
-        /* --- ЗАВДАННЯ 2 --- */
-        let task2Score = 0;
-        lines.push(`--- ЗАВДАННЯ 2. МАРШРУТНА КАРТА ЦІЛЕЙ (макс. 9 балів) ---`);
-        TASK2_CASES.forEach((c, idx) => {
-          const termEl = document.getElementById(`${c.id}_term`);
-          const reasonEl = document.getElementById(`${c.id}_reason`);
-          const checkedBoxes = Array.from(document.querySelectorAll(`input[name="${c.id}_tools"]:checked`));
-
-          const uTerm = termEl ? termEl.value : ``;
-          const uTools = checkedBoxes.map((b) => b.value);
-          const uReason = reasonEl ? reasonEl.value.trim() : ``;
-
-          let casePts = 0;
-          if (uTerm === c.correctTerm) casePts += 1;
-
-          const hasValidTool = uTools.some((t) => c.validTools.includes(t));
-          const hasInvalidTool = uTools.some((t) => c.invalidTools.includes(t));
-          if (hasValidTool && !hasInvalidTool) {
-            casePts += 1;
+        if (!identityValid) {
+          if (noticeEl && noticeTextEl) {
+            noticeTextEl.textContent = `Будь ласка, заповніть ПІБ та клас у розділі «Дані учня» перед завершенням роботи.`;
+            noticeEl.classList.add(`is-visible`);
           }
-
-          if (uReason.length >= 15) {
-            casePts += 1;
-          }
-
-          task2Score += casePts;
-          lines.push(`${idx + 1}. ${c.person} (${c.horizonLabel}) [${casePts}/3 б.]`);
-          lines.push(`   • Вид цілі: учень — "${uTerm || 'не обрано'}" | ключ — "${c.correctTerm}"`);
-          lines.push(`   • Обрані інструменти: учень — "${uTools.length ? uTools.join(', ') : 'не обрано'}"`);
-          lines.push(`   • Обґрунтування учня: "${uReason || 'не заповнено'}"`);
-          lines.push(`   • Орієнтир за ключем: ${c.keySummary}`);
-        });
-        totalScore += task2Score;
-        lines.push(`Разом за Завдання 2: ${task2Score} / 9 балів`);
-        lines.push(``);
-
-        /* --- ЗАВДАННЯ 3 --- */
-        let task3Score = 0;
-        lines.push(`--- ЗАВДАННЯ 3. АНАЛІЗ МФО ТА 5 КРОКІВ (макс. 13 балів) ---`);
-
-        const uDay1Raw = (document.getElementById(`mfo-day1`) || {}).value || ``;
-        const uDay30Raw = (document.getElementById(`mfo-day30`) || {}).value || ``;
-        const uTotal30Raw = (document.getElementById(`mfo-total30`) || {}).value || ``;
-        const uAprRaw = (document.getElementById(`mfo-apr`) || {}).value || ``;
-        const uPros = ((document.getElementById(`mfo-pros`) || {}).value || ``).trim();
-        const uRisks = ((document.getElementById(`mfo-risks`) || {}).value || ``).trim();
-        const uNfu = ((document.getElementById(`mfo-nfu`) || {}).value || ``).trim();
-
-        const day1Ok = Math.abs(parseFloat(uDay1Raw) - 30) < 0.01;
-        const day30Ok = Math.abs(parseFloat(uDay30Raw) - 900) < 0.01;
-        const total30Ok = Math.abs(parseFloat(uTotal30Raw) - 2400) < 0.01;
-        const aprOk = Math.abs(parseFloat(uAprRaw) - 730) < 0.01;
-
-        const prosOk = includesAnyKeyword(uPros, [`швидк`, `онлайн`, `документ`, `довідк`, `застав`, `прост`, `доступ`, `цілодобов`, `24`]);
-        const risksOk = includesAnyKeyword(uRisks, [`переплат`, `борг`, `ям`, `штраф`, `пен`, `висок`, `дорог`, `кредитн`, `істор`, `колектор`, `відсотк`, `банкрут`]);
-        const nfuOk = includesAnyKeyword(uNfu, [`коміс`, `прихован`, `штраф`, `дрібн`, `догов`, `страх`, `ліценз`, `гарант`, `фгвфо`, `пролонгац`, `переплат`, `ставк`]);
-
-        const day1Pts = day1Ok ? 1 : 0;
-        const day30Pts = day30Ok ? 1 : 0;
-        const total30Pts = total30Ok ? 2 : 0;
-        const aprPts = aprOk ? 2 : 0;
-        const prosPts = prosOk ? 1 : 0;
-        const risksPts = risksOk ? 1 : 0;
-        const nfuPts = nfuOk ? 1 : 0;
-
-        task3Score += day1Pts + day30Pts + total30Pts + aprPts + prosPts + risksPts + nfuPts;
-
-        lines.push(`Частина А. Кейс МФО (1 500 грн під 2% на день на 30 днів):`);
-        lines.push(`   • Переваги МФО [${prosPts}/1 б.]: учень — "${uPros || 'порожньо'}" | ключ — швидкість, онлайн-оформлення, мінімум документів, без довідки про доходи/застави`);
-        lines.push(`   • Відсотки за 1 день [${day1Pts}/1 б.]: учень — "${uDay1Raw || 'порожньо'}" | ключ — "30 грн"`);
-        lines.push(`   • Відсотки за 30 днів [${day30Pts}/1 б.]: учень — "${uDay30Raw || 'порожньо'}" | ключ — "900 грн"`);
-        lines.push(`   • Сума повернення за 30 днів [${total30Pts}/2 б.]: учень — "${uTotal30Raw || 'порожньо'}" | ключ — "2400 грн"`);
-        lines.push(`   • Реальна річна ставка [${aprPts}/2 б.]: учень — "${uAprRaw || 'порожньо'}" | ключ — "730% річних"`);
-        lines.push(`   • Оцінка ризиків [${risksPts}/1 б.]: учень — "${uRisks || 'порожньо'}" | ключ — величезна переплата, ризик боргової ями, високі штрафи/пеня, зіпсована кредитна історія`);
-        lines.push(`   • Підводні камені НФУ [${nfuPts}/1 б.]: учень — "${uNfu || 'порожньо'}" | ключ — приховані комісії та страховки, дрібний шрифт, жорсткі штрафи, відсутність держгарантій ФГВФО, ризик неліцензованих установ`);
-
-        /* 5 кроків: пропуски у Кроці 1, 2, 4 */
-        const uStep1 = ((document.getElementById(`step1-blank`) || {}).value || ``).trim();
-        const uStep2 = ((document.getElementById(`step2-blank`) || {}).value || ``).trim();
-        const uStep4 = ((document.getElementById(`step4-blank`) || {}).value || ``).trim();
-
-        const normS1 = normalizeText(uStep1);
-        let step1Matches = 0;
-        if (normS1.includes(`коротко`)) step1Matches += 1;
-        if (normS1.includes(`середньо`)) step1Matches += 1;
-        if (normS1.includes(`довгостроков`)) step1Matches += 1;
-        const step1Pts = step1Matches === 3 ? 2 : (step1Matches >= 1 ? 1 : 0);
-
-        const normS2 = normalizeText(uStep2);
-        const step2Pts = (normS2 === `ресурси` || normS2 === `ресурсів` || normS2.includes(`ресурс`)) ? 1 : 0;
-
-        const normS4 = normalizeText(uStep4);
-        const step4Pts = (
-          normS4 === `нбу` ||
-          normS4.includes(`національного банку україни`) ||
-          normS4.includes(`національний банк україни`) ||
-          normS4.includes(`нбу`)
-        ) ? 1 : 0;
-
-        task3Score += step1Pts + step2Pts + step4Pts;
-
-        lines.push(`Частина Б. 5 кроків фінансової незалежності:`);
-        lines.push(`   • Крок 1 (пропуск) [${step1Pts}/2 б.]: учень — "${uStep1 || 'порожньо'}" | ключ — "коротко-, середньо- та довгострокові"`);
-        lines.push(`   • Крок 2 (пропуск) [${step2Pts}/1 б.]: учень — "${uStep2 || 'порожньо'}" | ключ — "ресурси"`);
-        lines.push(`   • Крок 4 (пропуск) [${step4Pts}/1 б.]: учень — "${uStep4 || 'порожньо'}" | ключ — "НБУ" або "Національного банку України"`);
-
-        totalScore += task3Score;
-        lines.push(`Разом за Завдання 3: ${task3Score} / 13 балів`);
-        lines.push(``);
-        lines.push(`==================================================`);
-        lines.push(`ПІДСУМКОВИЙ БАЛ: ${totalScore} / ${MAX_SCORE} балів`);
-        lines.push(`Орієнтовна оцінка (12-бальна шкала): ${Math.round((totalScore / MAX_SCORE) * 12)} / 12`);
-        lines.push(`Кількість перемикань вкладок: ${tabSwitches}`);
-
-        return {
-          totalScore,
-          reportText: lines.join(`\n`)
-        };
-      }
-
-      /* --- Валідація заповнення форми --- */
-      function validateRequiredFields() {
-        const errorBox = document.getElementById(`form-error`);
-        const nameEl = document.getElementById(`student-name`);
-        const classEl = document.getElementById(`student-class`);
-
-        if (nameEl) nameEl.classList.remove(`input-error`);
-        if (classEl) classEl.classList.remove(`input-error`);
-        if (errorBox) {
-          errorBox.classList.remove(`is-visible`);
-          errorBox.textContent = ``;
+          if (!studentName && nameInput) nameInput.focus();
+          else if (!studentClass && classInput) classInput.focus();
+          return;
         }
 
-        const studentName = nameEl ? nameEl.value.trim() : ``;
-        const studentClass = classEl ? classEl.value.trim() : ``;
-
-        if (!studentName || studentName.length < 3) {
-          if (nameEl) {
-            nameEl.classList.add(`input-error`);
-            nameEl.focus();
+        const missingCount = countUnansweredFields();
+        if (missingCount > 0 && !confirmArmed) {
+          confirmArmed = true;
+          if (noticeEl && noticeTextEl) {
+            noticeTextEl.textContent = `Залишилося незаповнених пунктів: ${missingCount}. Перевірте відповіді або натисніть «Завершити роботу остаточно» ще раз.`;
+            noticeEl.classList.add(`is-visible`);
           }
-          if (errorBox) {
-            errorBox.textContent = `Будь ласка, введіть своє повне ПІБ перед завершенням роботи.`;
-            errorBox.classList.add(`is-visible`);
-          }
-          return null;
+          if (finishBtn) finishBtn.textContent = `Завершити роботу остаточно`;
+          return;
         }
 
-        if (!studentClass) {
-          if (classEl) {
-            classEl.classList.add(`input-error`);
-            classEl.focus();
-          }
-          if (errorBox) {
-            errorBox.textContent = `Будь ласка, вкажіть свій клас (наприклад: 9-А).`;
-            errorBox.classList.add(`is-visible`);
-          }
-          return null;
-        }
+        if (noticeEl) noticeEl.classList.remove(`is-visible`);
+        isSubmitted = true;
+        if (finishBtn) finishBtn.disabled = true;
 
-        return { studentName, studentClass };
-      }
+        const result = evaluateWorksheet();
+        showResultScreen(
+          result.finalGrade,
+          `pending`,
+          `Надсилання результатів…`,
+          `Передача звіту на адресу ${TEACHER_EMAIL} через Web3Forms…`
+        );
 
-      /* --- Відправка через Web3Forms --- */
-      async function sendResultsToTeacher(studentName, studentClass, totalScore, reportText) {
-        const payload = {
-          access_key: WEB3FORMS_ACCESS_KEY,
-          to: TEACHER_EMAIL,
-          subject: `Фінансова грамотність 9 клас — ${studentName} (${studentClass}) · ${totalScore}/${MAX_SCORE}`,
-          from_name: `${studentName} (${studentClass})`,
-          message: reportText
-        };
+        const fullReport = [
+          `ПІБ учня: ${studentName}`,
+          `Клас: ${studentClass}`,
+          `Підсумковий бал: ${result.finalGrade} / 12 (точний розрахунок: ${result.rawScore} / 12)`,
+          `Кількість перемикань вкладок: ${tabSwitches}`,
+          ``,
+          result.breakdownText
+        ].join(`\n`);
 
-        const response = await fetch(WEB3FORMS_ENDPOINT, {
-          method: `POST`,
-          headers: {
-            'Content-Type': `application/json`,
-            'Accept': `application/json`
-          },
-          body: JSON.stringify(payload)
-        });
+        let statusType = `error`;
+        let statusTitle = `Помилка надсилання звіту`;
+        let statusDetail = ``;
 
-        const data = await response.json();
-        if (!response.ok || !data.success) {
-          const errDetail = (data && data.message) ? data.message : `Код відповіді сервера: ${response.status}`;
-          throw new Error(errDetail);
-        }
-        return data;
-      }
-
-      /* --- Hoisted global handlers for onclick --- */
-      async function dispatchSubmissionEmail(record, reportText) {
-        applyEmailStatus(`sending`, `Надсилання результатів учителю…`);
         try {
-          await sendResultsToTeacher(record.studentName, record.studentClass, record.score, reportText);
-          record.emailStatus = `success`;
-          record.emailStatusMessage = `Результати успішно надіслано на пошту вчителя (${TEACHER_EMAIL}).`;
-          applyEmailStatus(`success`, record.emailStatusMessage);
-          await saveAttemptState(record);
-        } catch (err) {
-          const errMsg = err && err.message ? err.message : `Невідома помилка мережі`;
-          record.emailStatus = `error`;
-          record.emailStatusMessage = `Помилка відправки результатів: ${errMsg}`;
-          applyEmailStatus(`error`, record.emailStatusMessage);
-          await saveAttemptState(record);
+          const response = await fetch(WEB3FORMS_ENDPOINT, {
+            method: `POST`,
+            headers: {
+              'Content-Type': `application/json`,
+              'Accept': `application/json`
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: `Фінансова грамотність (9 кл.) — ${studentName} (${studentClass}) — ${result.finalGrade}/12`,
+              from_name: `${studentName} (${studentClass})`,
+              replyto: TEACHER_EMAIL,
+              student_name: studentName,
+              student_class: studentClass,
+              score: `${result.finalGrade} / 12`,
+              tab_switches: tabSwitches,
+              message: fullReport
+            })
+          });
+
+          let data = null;
+          try {
+            data = await response.json();
+          } catch (jsonErr) {
+            data = null;
+          }
+
+          if (response.ok && data && data.success) {
+            statusType = `success`;
+            statusTitle = `Звіт успішно надіслано`;
+            statusDetail = `Відповідь сервера Web3Forms: HTTP ${response.status} — дані доставлено на ${TEACHER_EMAIL}.`;
+          } else {
+            const apiMsg = data && data.message ? data.message : `Невідома відповідь сервера`;
+            statusType = `error`;
+            statusTitle = `Не вдалося надіслати звіт`;
+            statusDetail = `Помилка Web3Forms (HTTP ${response.status}): ${apiMsg}`;
+          }
+        } catch (networkErr) {
+          statusType = `error`;
+          statusTitle = `Збій під час відправки запиту`;
+          statusDetail = `Помилка мережі або обмеження безпеки середовища: ${networkErr && networkErr.message ? networkErr.message : String(networkErr)}`;
+        }
+
+        showResultScreen(result.finalGrade, statusType, statusTitle, statusDetail);
+
+        await saveAttemptLock({
+          submitted: true,
+          score: result.finalGrade,
+          statusType: statusType,
+          statusTitle: statusTitle,
+          statusDetail: statusDetail,
+          tabSwitches: tabSwitches,
+          timestamp: new Date().toISOString()
+        });
+      }
+
+      function registerTabSwitch() {
+        if (isSubmitted) return;
+        const now = Date.now();
+        if (now - lastBlurStamp < 400) return;
+        lastBlurStamp = now;
+        tabSwitches++;
+        const badge = document.getElementById(`tab-counter-badge`);
+        if (badge) {
+          badge.textContent = `Перемикань вкладок: ${tabSwitches}`;
+          if (tabSwitches > 0) {
+            badge.classList.add(`status-tag--warn`);
+          }
         }
       }
 
-      window.submitWorksheet = async function submitWorksheet() {
-        if (isLocked) return;
+      function setupAntiCheat() {
+        document.addEventListener(`contextmenu`, function (e) {
+          e.preventDefault();
+        });
 
-        const studentInfo = validateRequiredFields();
-        if (!studentInfo) return;
+        document.addEventListener(`copy`, function (e) {
+          e.preventDefault();
+        });
 
-        const { totalScore, reportText } = evaluateWorksheet(studentInfo.studentName, studentInfo.studentClass);
+        document.addEventListener(`cut`, function (e) {
+          e.preventDefault();
+        });
 
-        const record = {
-          submitted: true,
-          studentName: studentInfo.studentName,
-          studentClass: studentInfo.studentClass,
-          score: totalScore,
-          tabSwitches: tabSwitches,
-          reportText: reportText,
-          emailStatus: `sending`,
-          emailStatusMessage: `Надсилання результатів учителю…`
-        };
+        document.addEventListener(`selectstart`, function (e) {
+          const target = e.target;
+          if (target && (target.tagName === `INPUT` || target.tagName === `TEXTAREA` || target.tagName === `SELECT`)) {
+            return;
+          }
+          e.preventDefault();
+        });
 
-        lockWorksheetUI(record);
-        await saveAttemptState(record);
-        await dispatchSubmissionEmail(record, reportText);
-      };
+        document.addEventListener(`keydown`, function (e) {
+          const key = (e.key || ``).toLowerCase();
+          const ctrlOrMeta = e.ctrlKey || e.metaKey;
 
-      window.retrySendEmail = async function retrySendEmail() {
-        const saved = await loadAttemptState();
-        if (!saved || !saved.submitted || !saved.reportText) return;
-        await dispatchSubmissionEmail(saved, saved.reportText);
-      };
+          if (e.key === `F12`) {
+            e.preventDefault();
+            return;
+          }
+          if (ctrlOrMeta && (key === `c` || key === `u` || key === `s` || key === `x`)) {
+            const target = e.target;
+            const isEditable = target && (target.tagName === `INPUT` || target.tagName === `TEXTAREA`);
+            if (key === `u` || key === `s` || !isEditable) {
+              e.preventDefault();
+              return;
+            }
+          }
+          if (ctrlOrMeta && e.shiftKey && (key === `i` || key === `j` || key === `c`)) {
+            e.preventDefault();
+          }
+        });
 
-      /* --- Ініціалізація сторінки --- */
-      async function initWorksheet() {
-        renderTask1();
-        renderTask2();
+        document.addEventListener(`visibilitychange`, function () {
+          if (document.hidden) {
+            registerTabSwitch();
+          }
+        });
+
+        window.addEventListener(`blur`, function () {
+          registerTabSwitch();
+        });
+      }
+
+      async function initApp() {
         setupAntiCheat();
 
-        const previousAttempt = await loadAttemptState();
-        if (previousAttempt && previousAttempt.submitted) {
-          lockWorksheetUI(previousAttempt);
+        const existingLock = await loadAttemptLock();
+        if (existingLock && existingLock.submitted) {
+          isSubmitted = true;
+          tabSwitches = existingLock.tabSwitches || 0;
+          const badge = document.getElementById(`tab-counter-badge`);
+          if (badge) {
+            badge.textContent = `Перемикань вкладок: ${tabSwitches}`;
+          }
+          showResultScreen(
+            existingLock.score,
+            existingLock.statusType || `success`,
+            existingLock.statusTitle || `Спроба вже використана`,
+            existingLock.statusDetail || `Цей веб-аркуш дозволяє лише 1 спробу. Ваш зафіксований результат збережено.`
+          );
+        } else {
+          renderTask1();
+          renderTask2();
+          renderTask3Quiz();
+
+          const finishBtn = document.getElementById(`finish-btn`);
+          if (finishBtn) {
+            finishBtn.addEventListener(`click`, handleFinishClick);
+          }
         }
 
         if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
@@ -1833,9 +1659,9 @@
       }
 
       if (document.readyState === `loading`) {
-        document.addEventListener(`DOMContentLoaded`, initWorksheet);
+        document.addEventListener(`DOMContentLoaded`, initApp);
       } else {
-        initWorksheet();
+        initApp();
       }
     })();
   </script>
