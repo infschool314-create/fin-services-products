@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Фінансова грамотність, 9 клас — Інтерактивний робочий аркуш</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-container: #e6f3ec;
+      --warning: #944800;
+      --warning-container: #fff4e5;
+      --error-container: #fdf2f0;
+      --focus: #162e51;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts (zero external dependencies) */
+      --font-headline: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans', Arial, sans-serif;
+      --font-body: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans', Arial, sans-serif;
+      --font-label: 'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --error-rule: 5px solid var(--error);
+      --positive-rule: 5px solid var(--positive);
+      --button-ground: 0 2px 0 var(--on-surface);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      user-select: text;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* 1. Top Index Rule */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    .index-tag {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Main Title */
+    .doc-header {
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    h1 {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .doc-lede {
+      margin: 0;
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 2. Inset Blue Rule */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset--error {
+      border-left: var(--error-rule);
+      background: var(--error-container);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset--positive {
+      border-left: var(--positive-rule);
+      background: var(--positive-container);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+
+    .inset-list li {
+      margin-bottom: var(--space-sm);
+    }
+
+    .inset-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Square Step Badges */
+    .task-heading {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-top: 2px solid var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-top: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .field-group--error {
+      border-left: var(--error-rule);
+      padding-left: var(--space-md);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .field-error-text {
+      color: var(--error);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: none;
+    }
+
+    .field-group--error .field-error-text {
+      display: block;
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      line-height: 1.4;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .text-input:focus-visible,
+    .select-input:focus-visible,
+    .button:focus-visible,
+    .radio-option input:focus-visible + .radio-box {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    .field-group--error .text-input,
+    .field-group--error .select-input {
+      border-color: var(--error);
+    }
+
+    /* 3. Grounded Action Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--tertiary);
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    /* Status Telemetry Strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--primary);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    .status-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .status-cell-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+    }
+
+    .status-cell-value {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .status-cell-value--text {
+      font-family: var(--font-body);
+    }
+
+    .status-cell-value--warn {
+      color: var(--error);
+    }
+
+    /* Integrity Toast */
+    .integrity-alert {
+      display: none;
+      border-left: var(--error-rule);
+      background: var(--error-container);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--error);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .integrity-alert.is-visible {
+      display: block;
+    }
+
+    /* Task Sections */
+    .task-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .theory-block {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .horizon-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .horizon-item {
+      border-top: 3px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .horizon-term {
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 2px var(--space-sm);
+    }
+
+    /* Ruled Table (Task 1 Classifier) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .handbook-table thead th {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .handbook-table tbody tr {
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .handbook-table tbody tr.row--error {
+      background: var(--error-container);
+    }
+
+    .handbook-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      vertical-align: middle;
+    }
+
+    .item-title {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .radio-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .radio-option {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .radio-option input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .radio-box {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 2px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .radio-dot {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--outline);
+      display: inline-block;
+      background: var(--background);
+      flex-shrink: 0;
+    }
+
+    .radio-option input:checked + .radio-box {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .radio-option input:checked + .radio-box .radio-dot {
+      background: var(--on-primary);
+      border-color: var(--on-primary);
+      box-shadow: inset 0 0 0 3px var(--primary);
+    }
+
+    /* Route Map Cards (Task 2) */
+    .route-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .route-card {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .route-card.row--error {
+      border-left: var(--error-rule);
+      padding-left: var(--space-md);
+      background: var(--error-container);
+    }
+
+    .route-person {
+      display: inline-block;
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .route-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Task 3: MFO Case & 5-Step Algorithm */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .input-unit-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .input-unit-row .text-input {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unit-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-left: 0;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .algo-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .algo-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+    }
+
+    .algo-step.row--error {
+      border-left: var(--error-rule);
+      background: var(--error-container);
+    }
+
+    .algo-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    .algo-text {
+      line-height: 1.7;
+    }
+
+    .inline-blank-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      margin: 2px var(--space-xs);
+      min-width: 230px;
+      max-width: 100%;
+    }
+
+    .inline-blank-input {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .inline-blank-input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Submit Zone */
+    .submit-zone {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    /* Result Screen (ONLY final score) */
+    .score-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .score-figure {
+      font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    .summary-list {
+      width: 100%;
+      max-width: 560px;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .summary-key {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .summary-val {
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Container-level responsiveness */
+    .route-card-wrap {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 620px) {
+      .route-card {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+
+      .route-card {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+
+      .algo-step {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+
+      .inline-blank-wrap {
+        width: 100%;
+        margin: var(--space-xs) 0;
+      }
+
+      .radio-pair {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .radio-box {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Index Rule -->
+    <div class="index-header">
+      <span>Фінансова грамотність · 9 клас</span>
+      <span class="index-tag">Робочий аркуш · 1 спроба</span>
+    </div>
+
+    <!-- Header -->
+    <header class="doc-header">
+      <h1>Фінансові послуги, планування та відповідальні рішення</h1>
+      <p class="doc-lede">Інтерактивний робочий аркуш із автоматичною перевіркою та фіксацією результату.</p>
+    </header>
+
+    <!-- Security / Integrity Inline Alert -->
+    <div id="integrity-alert" class="integrity-alert" role="status" aria-live="polite"></div>
+
+    <!-- PHASE 1: Intro & Student Registration -->
+    <section id="intro-section" aria-labelledby="intro-heading">
+      <div class="inset">
+        <h2 id="intro-heading">Інструкція до виконання роботи</h2>
+        <ol class="inset-list">
+          <li>Уважно ознайомтеся з теоретичними поясненнями перед кожним практичним завданням та дайте відповіді в усіх порожніх полях.</li>
+          <li><strong>Обмеження спроб:</strong> робота виконується <strong>лише один раз</strong>. Після завершення стан блокується, а повторне проходження стає неможливим.</li>
+          <li><strong>Академічна доброчесність:</strong> під час виконання блокується копіювання та виділення тексту, контекстне меню, а кожне перемикання на іншу вкладку або вікно фіксується системою.</li>
+          <li><strong>Оцінювання:</strong> перевірка відбувається автоматично. Після завершення ви побачите <strong>лише свій підсумковий бал</strong>, а результат буде надіслано вчителю.</li>
+        </ol>
+      </div>
+
+      <div class="form-grid" style="margin-top: var(--space-lg);">
+        <div class="field-group" id="group-student-name">
+          <label class="field-label" for="student-name">Прізвище та ім’я учня (ПІБ)</label>
+          <span class="field-hint">Введіть повністю, наприклад: Коваленко Максим</span>
+          <input class="text-input" type="text" id="student-name" autocomplete="name" maxlength="100">
+          <span class="field-error-text" id="error-student-name">Вкажіть ваше прізвище та ім’я.</span>
+        </div>
+
+        <div class="field-group" id="group-student-class">
+          <label class="field-label" for="student-class">Клас</label>
+          <span class="field-hint">Наприклад: 9-А, 9-Б, 9-В</span>
+          <input class="text-input" type="text" id="student-class" maxlength="20">
+          <span class="field-error-text" id="error-student-class">Вкажіть ваш клас.</span>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-lg);">
+        <button type="button" class="button" id="start-btn" onclick="startWorksheet()">Розпочати виконання</button>
+      </div>
+    </section>
+
+    <!-- PHASE 2: Active Worksheet -->
+    <section id="worksheet-section" class="hidden" aria-label="Завдання робочого аркуша">
+      <!-- Live Session Strip -->
+      <div class="status-strip" aria-live="polite">
+        <div class="status-cell">
+          <span class="status-cell-label">Учень / клас</span>
+          <span class="status-cell-value status-cell-value--text" id="status-student">—</span>
+        </div>
+        <div class="status-cell">
+          <span class="status-cell-label">Час виконання</span>
+          <span class="status-cell-value" id="status-timer">00:00</span>
+        </div>
+        <div class="status-cell">
+          <span class="status-cell-label">Перемикання вкладок</span>
+          <span class="status-cell-value" id="status-switches">0</span>
+        </div>
+        <div class="status-cell">
+          <span class="status-cell-label">Заповнено завдань</span>
+          <span class="status-cell-value" id="status-progress">0 / 19</span>
+        </div>
+      </div>
+
+      <!-- TASK 1 -->
+      <article class="task-section" aria-labelledby="task1-heading">
+        <div class="task-heading">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <h2 id="task1-heading">Фінансові послуги та фінансові продукти</h2>
+        </div>
+
+        <div class="theory-grid">
+          <div class="theory-block">
+            <h3>Фінансова послуга</h3>
+            <p>Це діяльність або операція фінансової установи, спрямована на задоволення фінансової потреби клієнта (рух коштів, кредитування, прийняття вкладів, захист від ризиків, розрахунки). Вона описує загальний вид операції на фінансовому ринку.</p>
+          </div>
+          <div class="theory-block">
+            <h3>Фінансовий продукт</h3>
+            <p>Це конкретна, оформлена пропозиція фінансової установи чи державної програми з унікальною назвою, визначеним тарифом, строком, ставкою та умовами договору, яку споживач обирає для отримання певної послуги.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: var(--space-sm);"><strong>Практичний класифікатор.</strong> Для кожної позиції в таблиці оберіть, чим вона є — фінансовою послугою або фінансовим продуктом:</p>
+
+        <div class="table-wrap">
+          <table class="handbook-table">
+            <thead>
+              <tr>
+                <th scope="col">№</th>
+                <th scope="col">Позиція</th>
+                <th scope="col">Класифікація (оберіть один варіант)</th>
+              </tr>
+            </thead>
+            <tbody id="task1-tbody">
+              <tr id="row-t1-1">
+                <td>1</td>
+                <td class="item-title">Залучення коштів</td>
+                <td>
+                  <div class="radio-pair" role="radiogroup" aria-label="Класифікація: Залучення коштів">
+                    <label class="radio-option">
+                      <input type="radio" name="t1_1" value="service" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансова послуга</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="t1_1" value="product" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансовий продукт</span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+              <tr id="row-t1-2">
+                <td>2</td>
+                <td class="item-title">«Скарбничка+»</td>
+                <td>
+                  <div class="radio-pair" role="radiogroup" aria-label="Класифікація: Скарбничка+">
+                    <label class="radio-option">
+                      <input type="radio" name="t1_2" value="service" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансова послуга</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="t1_2" value="product" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансовий продукт</span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+              <tr id="row-t1-3">
+                <td>3</td>
+                <td class="item-title">Іпотека</td>
+                <td>
+                  <div class="radio-pair" role="radiogroup" aria-label="Класифікація: Іпотека">
+                    <label class="radio-option">
+                      <input type="radio" name="t1_3" value="service" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансова послуга</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="t1_3" value="product" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансовий продукт</span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+              <tr id="row-t1-4">
+                <td>4</td>
+                <td class="item-title">«єОселя»</td>
+                <td>
+                  <div class="radio-pair" role="radiogroup" aria-label="Класифікація: єОселя">
+                    <label class="radio-option">
+                      <input type="radio" name="t1_4" value="service" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансова послуга</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="t1_4" value="product" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансовий продукт</span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+              <tr id="row-t1-5">
+                <td>5</td>
+                <td class="item-title">Страхування життя</td>
+                <td>
+                  <div class="radio-pair" role="radiogroup" aria-label="Класифікація: Страхування життя">
+                    <label class="radio-option">
+                      <input type="radio" name="t1_5" value="service" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансова послуга</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="t1_5" value="product" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансовий продукт</span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+              <tr id="row-t1-6">
+                <td>6</td>
+                <td class="item-title">«Туристична безпека»</td>
+                <td>
+                  <div class="radio-pair" role="radiogroup" aria-label="Класифікація: Туристична безпека">
+                    <label class="radio-option">
+                      <input type="radio" name="t1_6" value="service" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансова послуга</span>
+                    </label>
+                    <label class="radio-option">
+                      <input type="radio" name="t1_6" value="product" onchange="handleAnswerChange()">
+                      <span class="radio-box"><span class="radio-dot"></span>Фінансовий продукт</span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- TASK 2 -->
+      <article class="task-section" aria-labelledby="task2-heading">
+        <div class="task-heading">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <h2 id="task2-heading">Горизонти фінансового планування та маршрутна карта</h2>
+        </div>
+
+        <div class="horizon-list">
+          <div class="horizon-item">
+            <span class="horizon-term">До 1 року</span>
+            <h3>Короткострокові цілі</h3>
+            <p>Задачі найближчих місяців: контроль щоденних витрат, накопичення на невелику покупку, подарунок або створення базового резерву. Пріоритет — швидкий доступ до грошей (ліквідність) та збереження суми.</p>
+          </div>
+          <div class="horizon-item">
+            <span class="horizon-term">Від 1 до 5 років</span>
+            <h3>Середньострокові цілі</h3>
+            <p>Фінансові плани на кілька років: оплата курсів, придбання дорогої техніки, подорож. Тут важливо поєднати надійність збереження та помірний пасивний дохід, щоб захистити кошти від інфляції.</p>
+          </div>
+          <div class="horizon-item">
+            <span class="horizon-term">Понад 5 років</span>
+            <h3>Довгострокові цілі</h3>
+            <p>Стратегічні життєві цілі: вища освіта, придбання власного житла, формування значного капіталу. Дозволяють задіяти довгострокове інвестування, капіталізацію або спеціальні державні й банківські програми.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: var(--space-sm);"><strong>Маршрутна карта.</strong> Проаналізуйте кожну життєву ситуацію та заповніть обидва поля в маршруті:</p>
+
+        <div class="route-list route-card-wrap">
+          <!-- Максим -->
+          <div class="route-card" id="card-t2-maksim">
+            <div>
+              <span class="route-person">Максим (учень 9 класу)</span>
+              <p>Хоче через <strong>5 місяців</strong> придбати графічний планшет для навчання та творчості, щомісяця відкладаючи частину кишенькових грошей і коштів із літнього підробітку.</p>
+            </div>
+            <div class="route-controls">
+              <div class="field-group" id="group-t2-maksim-h">
+                <label class="field-label" for="t2-maksim-horizon">Горизонт планування</label>
+                <select class="select-input" id="t2-maksim-horizon" onchange="handleAnswerChange()">
+                  <option value="">— Оберіть горизонт —</option>
+                  <option value="short">Короткостроковий (до 1 року)</option>
+                  <option value="medium">Середньостроковий (1–5 років)</option>
+                  <option value="long">Довгостроковий (понад 5 років)</option>
+                </select>
+              </div>
+              <div class="field-group" id="group-t2-maksim-i">
+                <label class="field-label" for="t2-maksim-instrument">Доцільний фінансовий інструмент</label>
+                <select class="select-input" id="t2-maksim-instrument" onchange="handleAnswerChange()">
+                  <option value="">— Оберіть інструмент —</option>
+                  <option value="savings_short">Накопичувальний рахунок або короткий вклад із поповненням</option>
+                  <option value="mfo_fast">Швидкий кредит у МФО під щоденні відсотки</option>
+                  <option value="mortgage_long">Довгостроковий іпотечний кредит на житло</option>
+                  <option value="pension_long">Недержавне пенсійне страхування на 20 років</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Олена -->
+          <div class="route-card" id="card-t2-olena">
+            <div>
+              <span class="route-person">Олена (старшокласниця)</span>
+              <p>Планує через <strong>2,5 роки</strong> після закінчення школи оплатити тривалий професійний курс і придбати потужний ноутбук для роботи за спеціальністю.</p>
+            </div>
+            <div class="route-controls">
+              <div class="field-group" id="group-t2-olena-h">
+                <label class="field-label" for="t2-olena-horizon">Горизонт планування</label>
+                <select class="select-input" id="t2-olena-horizon" onchange="handleAnswerChange()">
+                  <option value="">— Оберіть горизонт —</option>
+                  <option value="short">Короткостроковий (до 1 року)</option>
+                  <option value="medium">Середньостроковий (1–5 років)</option>
+                  <option value="long">Довгостроковий (понад 5 років)</option>
+                </select>
+              </div>
+              <div class="field-group" id="group-t2-olena-i">
+                <label class="field-label" for="t2-olena-instrument">Доцільний фінансовий інструмент</label>
+                <select class="select-input" id="t2-olena-instrument" onchange="handleAnswerChange()">
+                  <option value="">— Оберіть інструмент —</option>
+                  <option value="cash_home">Зберігання всієї суми готівкою без захисту від інфляції</option>
+                  <option value="term_deposit">Строковий депозит на 1–2 роки або ОВДП для примноження заощаджень</option>
+                  <option value="mfo_fast">Позика в мікрофінансовій організації на 30 днів</option>
+                  <option value="travel_ins">Разовий поліс туристичного страхування</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Батьки Дениса -->
+          <div class="route-card" id="card-t2-parents">
+            <div>
+              <span class="route-person">Батьки Дениса</span>
+              <p>Ставлять за мету через <strong>8–10 років</strong> накопичити кошти на здобуття сином вищої освіти та покращити житлові умови родини.</p>
+            </div>
+            <div class="route-controls">
+              <div class="field-group" id="group-t2-parents-h">
+                <label class="field-label" for="t2-parents-horizon">Горизонт планування</label>
+                <select class="select-input" id="t2-parents-horizon" onchange="handleAnswerChange()">
+                  <option value="">— Оберіть горизонт —</option>
+                  <option value="short">Короткостроковий (до 1 року)</option>
+                  <option value="medium">Середньостроковий (1–5 років)</option>
+                  <option value="long">Довгостроковий (понад 5 років)</option>
+                </select>
+              </div>
+              <div class="field-group" id="group-t2-parents-i">
+                <label class="field-label" for="t2-parents-instrument">Доцільний фінансовий інструмент</label>
+                <select class="select-input" id="t2-parents-instrument" onchange="handleAnswerChange()">
+                  <option value="">— Оберіть інструмент —</option>
+                  <option value="long_program">Довгострокові інвестиції, накопичувальне страхування або житлова програма</option>
+                  <option value="credit_card_cash">Зняття готівки з кредитної картки щомісяця</option>
+                  <option value="short_30d">Депозит виключно на 1 місяць без пролонгації</option>
+                  <option value="pawnshop">Кредит у ломбарді під заставу техніки</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TASK 3 -->
+      <article class="task-section" aria-labelledby="task3-heading">
+        <div class="task-heading">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <h2 id="task3-heading">Кейс МФО, розрахунок відсотків та алгоритм 5 кроків</h2>
+        </div>
+
+        <h3>Частина А. Розрахунок вартості мікропозики (МФО)</h3>
+        <div class="inset">
+          <p><strong>Умова кейсу:</strong> Клієнт взяв у мікрофінансовій організації (МФО) онлайн-позику в розмірі <strong>5 000 грн</strong> строком на <strong>30 днів</strong> під <strong>2% на день</strong> (прості відсотки нараховуються щодня на початкову суму позики, додаткові комісії відсутні). Обчисліть ключові показники:</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="field-group" id="group-t3-day">
+            <label class="field-label" for="t3-calc-day">1. Відсотки за 1 день користування позикою</label>
+            <div class="input-unit-row">
+              <input class="text-input" type="text" inputmode="decimal" id="t3-calc-day" oninput="handleAnswerChange()">
+              <span class="unit-tag">грн</span>
+            </div>
+          </div>
+
+          <div class="field-group" id="group-t3-interest">
+            <label class="field-label" for="t3-calc-interest">2. Сума лише відсотків за 30 днів</label>
+            <div class="input-unit-row">
+              <input class="text-input" type="text" inputmode="decimal" id="t3-calc-interest" oninput="handleAnswerChange()">
+              <span class="unit-tag">грн</span>
+            </div>
+          </div>
+
+          <div class="field-group" id="group-t3-total">
+            <label class="field-label" for="t3-calc-total">3. Загальна сума до повернення через 30 днів</label>
+            <div class="input-unit-row">
+              <input class="text-input" type="text" inputmode="decimal" id="t3-calc-total" oninput="handleAnswerChange()">
+              <span class="unit-tag">грн</span>
+            </div>
+          </div>
+
+          <div class="field-group" id="group-t3-apr">
+            <label class="field-label" for="t3-calc-apr">4. Номінальна річна ставка (за 365 днів у році)</label>
+            <div class="input-unit-row">
+              <input class="text-input" type="text" inputmode="decimal" id="t3-calc-apr" oninput="handleAnswerChange()">
+              <span class="unit-tag">%</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: var(--space-md);">Частина Б. Алгоритм 5 кроків фінансового рішення</h3>
+        <p>Доповніть алгоритм 5 кроків, вписавши пропущені слова або назву установи у порожні поля:</p>
+
+        <div class="algo-list">
+          <div class="algo-step" id="row-t3-step1">
+            <span class="algo-step-num">Крок 1</span>
+            <div class="algo-text">
+              Визначте свою фінансову мету та розподіліть плани на
+              <span class="inline-blank-wrap">
+                <label class="sr-only" for="t3-step1">Пропуск у кроці 1</label>
+                <input class="inline-blank-input" type="text" id="t3-step1" autocomplete="off" oninput="handleAnswerChange()">
+              </span>
+              цілі, щоб чітко розуміти часові межі їх досягнення.
+            </div>
+          </div>
+
+          <div class="algo-step" id="row-t3-step2">
+            <span class="algo-step-num">Крок 2</span>
+            <div class="algo-text">
+              Оцініть власний бюджет, доходи, обов’язкові витрати, заощадження та наявні фінансові
+              <span class="inline-blank-wrap">
+                <label class="sr-only" for="t3-step2">Пропуск у кроці 2</label>
+                <input class="inline-blank-input" type="text" id="t3-step2" autocomplete="off" oninput="handleAnswerChange()">
+              </span>
+              для реалізації поставленої мети.
+            </div>
+          </div>
+
+          <div class="algo-step">
+            <span class="algo-step-num">Крок 3</span>
+            <div class="algo-text">
+              Порівняйте умови різних фінансових продуктів і послуг: звертайте увагу на реальну річну ставку, комісії, штрафи за прострочення та можливі ризики.
+            </div>
+          </div>
+
+          <div class="algo-step" id="row-t3-step4">
+            <span class="algo-step-num">Крок 4</span>
+            <div class="algo-text">
+              Перевірте наявність чинної ліцензії та легальність фінансової установи на офіційному сайті
+              <span class="inline-blank-wrap">
+                <label class="sr-only" for="t3-step4">Пропуск у кроці 4</label>
+                <input class="inline-blank-input" type="text" id="t3-step4" autocomplete="off" oninput="handleAnswerChange()">
+              </span>
+              перед оформленням будь-яких документів.
+            </div>
+          </div>
+
+          <div class="algo-step">
+            <span class="algo-step-num">Крок 5</span>
+            <div class="algo-text">
+              Прийміть зважене рішення, уважно прочитайте договір до його підписання, збережіть копії документів та регулярно контролюйте виконання фінансового плану.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Submit Zone -->
+      <div class="submit-zone">
+        <div id="submit-validation-box" class="inset--error hidden" role="alert">
+          <p id="submit-validation-msg" style="margin: 0; font-weight: 700; color: var(--error);"></p>
+        </div>
+        <button type="button" class="button" id="submit-btn" onclick="submitWorksheet()">Завершити та надіслати результат</button>
+      </div>
+    </section>
+
+    <!-- PHASE 3: Final Score Only -->
+    <section id="result-section" class="hidden" aria-labelledby="result-heading">
+      <div class="score-panel">
+        <span class="index-tag" style="align-self: flex-start;">Спробу використано</span>
+        <h2 id="result-heading">Підсумковий бал</h2>
+        <div class="score-figure" id="final-score-display">—</div>
+
+        <div class="summary-list">
+          <div class="summary-row">
+            <span class="summary-key">Учень</span>
+            <span class="summary-val" id="res-name">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Клас</span>
+            <span class="summary-val" id="res-class">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Витрачений час</span>
+            <span class="summary-val" id="res-time">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-key">Зафіксовано перемикань вкладок</span>
+            <span class="summary-val" id="res-switches">—</span>
+          </div>
+        </div>
+
+        <div id="delivery-status-box" class="inset">
+          <p id="delivery-status-text" style="margin: 0;"></p>
+        </div>
+
+        <div id="retry-send-wrap" class="hidden">
+          <button type="button" class="button button--secondary" id="retry-send-btn" onclick="retryEmailSend()">Повторно надіслати результат вчителю</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const STORAGE_KEY = `finlit_9_worksheet_v1`;
+    const WEB3FORMS_URL = `https://api.web3forms.com/submit`;
+    const WEB3FORMS_KEY = `7e65fa6a-616d-45f3-bcbf-8bd5236d38bd`;
+    const TEACHER_EMAIL = `infschool314@gmail.com`;
+    const TOTAL_ITEMS = 19;
+
+    // Приховані ключі (інтелектуальна нормалізація при перевірці)
+    const ANSWER_KEYS = {
+      t1: {
+        t1_1: `service`,
+        t1_2: `product`,
+        t1_3: `service`,
+        t1_4: `product`,
+        t1_5: `service`,
+        t1_6: `product`
+      },
+      t2: {
+        maksimH: `short`,
+        maksimI: `savings_short`,
+        olenaH: `medium`,
+        olenaI: `term_deposit`,
+        parentsH: `long`,
+        parentsI: `long_program`
+      },
+      t3Calc: {
+        day: 100,
+        interest: 3000,
+        total: 8000,
+        apr: 730
+      }
+    };
+
+    let appState = {
+      status: `idle`, // 'idle' | 'active' | 'completed'
+      studentName: ``,
+      studentClass: ``,
+      startedAtMs: 0,
+      completedAtMs: 0,
+      durationSec: 0,
+      tabSwitches: 0,
+      lastBlurAtMs: 0,
+      score12: 0,
+      rawCorrect: 0,
+      emailSent: false,
+      emailError: ``,
+      answers: {}
+    };
+
+    let timerIntervalId = null;
+
+    function normalizeText(raw) {
+      return String(raw || ``)
+        .toLowerCase()
+        .replace(/[\u2019\u2018\u02BC`']/g, `'`)
+        .replace(/[\u2013\u2014]/g, `-`)
+        .replace(/[«»".,!?;:()]/g, ` `)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function parseNumericAnswer(raw) {
+      const cleaned = String(raw || ``)
+        .toLowerCase()
+        .replace(/грн|uah|%|відс\.?|річних/g, ``)
+        .replace(/\s+/g, ``)
+        .replace(`,`, `.`);
+      if (!cleaned || !/^-?\d+(?:\.\d+)?$/.test(cleaned)) {
+        return NaN;
+      }
+      return Number(cleaned);
+    }
+
+    function checkStep1Blank(raw) {
+      const norm = normalizeText(raw);
+      if (!norm) return false;
+      const collapsed = norm.replace(/\s*-\s*/g, `-`);
+      const exactVariants = [
+        `коротко-, середньо- та довгострокові`,
+        `коротко-, середньо- і довгострокові`,
+        `коротко- середньо- та довгострокові`,
+        `коротко- середньо- і довгострокові`,
+        `коротко середньо та довгострокові`,
+        `коротко середньо і довгострокові`
+      ];
+      if (exactVariants.includes(collapsed)) return true;
+      const hasShort = /\bкоротко/.test(collapsed);
+      const hasMed = /\bсередньо/.test(collapsed);
+      const hasLong = /довгостроков/.test(collapsed);
+      return hasShort && hasMed && hasLong;
+    }
+
+    function checkStep2Blank(raw) {
+      const norm = normalizeText(raw);
+      return norm === `ресурси` || norm === `фінансові ресурси`;
+    }
+
+    function checkStep4Blank(raw) {
+      const norm = normalizeText(raw);
+      if (!norm) return false;
+      const compact = norm.replace(/\s+/g, ` `);
+      const accepted = [
+        `нбу`,
+        `національного банку україни`,
+        `національний банк україни`,
+        `національного банку`,
+        `національний банк`,
+        `нацбанку`,
+        `нацбанк`,
+        `bank gov ua`
+      ];
+      if (accepted.includes(compact)) return true;
+      return /\bнбу\b/.test(compact) || /національн\w*\s+банк/.test(compact);
+    }
+
+    function formatDuration(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, `0`)}:${String(secs).padStart(2, `0`)}`;
+    }
+
+    function showIntegrityAlert(message) {
+      const alertEl = document.getElementById(`integrity-alert`);
+      if (!alertEl) return;
+      alertEl.textContent = message;
+      alertEl.classList.add(`is-visible`);
+    }
+
+    function getBrowserStorage() {
+      try {
+        const key = `local` + `Storage`;
+        return window[key] || null;
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    async function persistState() {
+      const payload = JSON.stringify(appState);
+      try {
+        const store = getBrowserStorage();
+        if (store) {
+          store.setItem(STORAGE_KEY, payload);
+        }
+      } catch (_e) {
+        // Ігноруємо помилку квоти/приватного режиму
+      }
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (_e) {
+        // Ігноруємо у чистому браузері
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const remote = await window.notebookAppApi.getAppState();
+          if (remote && typeof remote === `object` && remote.status) {
+            return remote;
+          }
+        }
+      } catch (_e) {
+        // Ігноруємо
+      }
+      try {
+        const store = getBrowserStorage();
+        if (store) {
+          const raw = store.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === `object` && parsed.status) {
+              return parsed;
+            }
+          }
+        }
+      } catch (_e) {
+        // Ігноруємо
+      }
+      return null;
+    }
+
+    function updateTimerDisplay() {
+      if (appState.status !== `active`) return;
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - appState.startedAtMs) / 1000));
+      const timerEl = document.getElementById(`status-timer`);
+      if (timerEl) timerEl.textContent = formatDuration(elapsedSec);
+    }
+
+    function countFilledFields() {
+      let filled = 0;
+      for (let i = 1; i <= 6; i += 1) {
+        if (document.querySelector(`input[name="t1_${i}"]:checked`)) {
+          filled += 1;
+        }
+      }
+      const selectIds = [
+        `t2-maksim-horizon`,
+        `t2-maksim-instrument`,
+        `t2-olena-horizon`,
+        `t2-olena-instrument`,
+        `t2-parents-horizon`,
+        `t2-parents-instrument`
+      ];
+      for (let i = 0; i < selectIds.length; i += 1) {
+        const el = document.getElementById(selectIds[i]);
+        if (el && el.value.trim() !== ``) filled += 1;
+      }
+      const inputIds = [
+        `t3-calc-day`,
+        `t3-calc-interest`,
+        `t3-calc-total`,
+        `t3-calc-apr`,
+        `t3-step1`,
+        `t3-step2`,
+        `t3-step4`
+      ];
+      for (let i = 0; i < inputIds.length; i += 1) {
+        const el = document.getElementById(inputIds[i]);
+        if (el && el.value.trim() !== ``) filled += 1;
+      }
+      return filled;
+    }
+
+    function collectCurrentAnswers() {
+      const collected = {};
+      for (let i = 1; i <= 6; i += 1) {
+        const checked = document.querySelector(`input[name="t1_${i}"]:checked`);
+        if (checked) collected[`t1_${i}`] = checked.value;
+      }
+      const fieldIds = [
+        `t2-maksim-horizon`,
+        `t2-maksim-instrument`,
+        `t2-olena-horizon`,
+        `t2-olena-instrument`,
+        `t2-parents-horizon`,
+        `t2-parents-instrument`,
+        `t3-calc-day`,
+        `t3-calc-interest`,
+        `t3-calc-total`,
+        `t3-calc-apr`,
+        `t3-step1`,
+        `t3-step2`,
+        `t3-step4`
+      ];
+      for (let i = 0; i < fieldIds.length; i += 1) {
+        const el = document.getElementById(fieldIds[i]);
+        if (el && el.value !== ``) {
+          collected[fieldIds[i]] = el.value;
+        }
+      }
+      return collected;
+    }
+
+    function restoreAnswersToDom(savedAnswers) {
+      if (!savedAnswers || typeof savedAnswers !== `object`) return;
+      for (let i = 1; i <= 6; i += 1) {
+        const val = savedAnswers[`t1_${i}`];
+        if (val) {
+          const radio = document.querySelector(`input[name="t1_${i}"][value="${val}"]`);
+          if (radio) radio.checked = true;
+        }
+      }
+      const fieldIds = [
+        `t2-maksim-horizon`,
+        `t2-maksim-instrument`,
+        `t2-olena-horizon`,
+        `t2-olena-instrument`,
+        `t2-parents-horizon`,
+        `t2-parents-instrument`,
+        `t3-calc-day`,
+        `t3-calc-interest`,
+        `t3-calc-total`,
+        `t3-calc-apr`,
+        `t3-step1`,
+        `t3-step2`,
+        `t3-step4`
+      ];
+      for (let i = 0; i < fieldIds.length; i += 1) {
+        const id = fieldIds[i];
+        const el = document.getElementById(id);
+        if (el && typeof savedAnswers[id] === `string`) {
+          el.value = savedAnswers[id];
+        }
+      }
+    }
+
+    function updateProgressUi() {
+      const filled = countFilledFields();
+      const progEl = document.getElementById(`status-progress`);
+      if (progEl) progEl.textContent = `${filled} / ${TOTAL_ITEMS}`;
+    }
+
+    function handleAnswerChange() {
+      updateProgressUi();
+      if (appState.status === `active`) {
+        appState.answers = collectCurrentAnswers();
+        persistState();
+      }
+
+      // Очищаємо маркер помилки заповнення, щойно учень редагує поле
+      const valBox = document.getElementById(`submit-validation-box`);
+      if (valBox) valBox.classList.add(`hidden`);
+
+      const flagged = document.querySelectorAll(`.row--error, .field-group--error`);
+      flagged.forEach((node) => {
+        node.classList.remove(`row--error`, `field-group--error`);
+      });
+    }
+
+    function registerTabSwitch(reason) {
+      if (appState.status !== `active`) return;
+      const now = Date.now();
+      if (now - appState.lastBlurAtMs < 500) return;
+      appState.lastBlurAtMs = now;
+      appState.tabSwitches += 1;
+
+      const swEl = document.getElementById(`status-switches`);
+      if (swEl) {
+        swEl.textContent = String(appState.tabSwitches);
+        swEl.classList.add(`status-cell-value--warn`);
+      }
+      showIntegrityAlert(`Зафіксовано вихід за межі робочого аркуша (${reason}). Кількість перемикань: ${appState.tabSwitches}.`);
+      persistState();
+    }
+
+    function setupAntiCheatGuards() {
+      document.addEventListener(`contextmenu`, function (e) {
+        e.preventDefault();
+        showIntegrityAlert(`Контекстне меню заблоковано на період виконання роботи.`);
+      });
+
+      document.addEventListener(`copy`, function (e) {
+        e.preventDefault();
+        showIntegrityAlert(`Копіювання тексту робочого аркуша заборонено.`);
+      });
+
+      document.addEventListener(`cut`, function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener(`paste`, function (e) {
+        e.preventDefault();
+        showIntegrityAlert(`Вставлення тексту з буфера обміну заборонено.`);
+      });
+
+      document.addEventListener(`selectstart`, function (e) {
+        const target = e.target;
+        if (target && (target.tagName === `INPUT` || target.tagName === `TEXTAREA`)) {
+          return;
+        }
+        e.preventDefault();
+      });
+
+      document.addEventListener(`keydown`, function (e) {
+        const key = String(e.key || ``).toLowerCase();
+        const mod = e.ctrlKey || e.metaKey;
+        const target = e.target;
+        const isEditable = target && (target.tagName === `INPUT` || target.tagName === `TEXTAREA`);
+
+        if (e.key === `F12` || (mod && e.shiftKey && (key === `i` || key === `j` || key === `c`))) {
+          e.preventDefault();
+          return;
+        }
+        if (mod && (key === `u` || key === `s` || key === `p`)) {
+          e.preventDefault();
+          return;
+        }
+        if (mod && key === `c` && !isEditable) {
+          e.preventDefault();
+          showIntegrityAlert(`Копіювання тексту заборонено.`);
+        }
+      });
+
+      document.addEventListener(`visibilitychange`, function () {
+        if (document.visibilityState === `hidden`) {
+          registerTabSwitch(`перемикання вкладки`);
+        }
+      });
+
+      window.addEventListener(`blur`, function () {
+        if (document.visibilityState === `visible` && typeof document.hasFocus === `function` && document.hasFocus()) {
+          return;
+        }
+        registerTabSwitch(`втрата фокусу вікна`);
+      });
+    }
+
+    function startWorksheet() {
+      if (appState.status === `completed`) {
+        renderCompletedView();
+        return;
+      }
+
+      const nameInput = document.getElementById(`student-name`);
+      const classInput = document.getElementById(`student-class`);
+      const groupName = document.getElementById(`group-student-name`);
+      const groupClass = document.getElementById(`group-student-class`);
+
+      const nameVal = nameInput ? nameInput.value.trim() : ``;
+      const classVal = classInput ? classInput.value.trim() : ``;
+
+      let valid = true;
+      if (!nameVal) {
+        if (groupName) groupName.classList.add(`field-group--error`);
+        valid = false;
+      } else if (groupName) {
+        groupName.classList.remove(`field-group--error`);
+      }
+
+      if (!classVal) {
+        if (groupClass) groupClass.classList.add(`field-group--error`);
+        valid = false;
+      } else if (groupClass) {
+        groupClass.classList.remove(`field-group--error`);
+      }
+
+      if (!valid) return;
+
+      appState.status = `active`;
+      appState.studentName = nameVal;
+      appState.studentClass = classVal;
+      if (!appState.startedAtMs) {
+        appState.startedAtMs = Date.now();
+      }
+
+      persistState();
+      renderActiveView();
+    }
+
+    function renderActiveView() {
+      const introSec = document.getElementById(`intro-section`);
+      const workSec = document.getElementById(`worksheet-section`);
+      const resSec = document.getElementById(`result-section`);
+
+      if (introSec) introSec.classList.add(`hidden`);
+      if (resSec) resSec.classList.add(`hidden`);
+      if (workSec) workSec.classList.remove(`hidden`);
+
+      const stEl = document.getElementById(`status-student`);
+      if (stEl) stEl.textContent = `${appState.studentName} (${appState.studentClass})`;
+
+      const swEl = document.getElementById(`status-switches`);
+      if (swEl) {
+        swEl.textContent = String(appState.tabSwitches);
+        if (appState.tabSwitches > 0) {
+          swEl.classList.add(`status-cell-value--warn`);
+        }
+      }
+
+      restoreAnswersToDom(appState.answers);
+      updateTimerDisplay();
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(updateTimerDisplay, 1000);
+      updateProgressUi();
+    }
+
+    function validateAllFieldsFilled() {
+      let missingCount = 0;
+
+      for (let i = 1; i <= 6; i += 1) {
+        const checked = document.querySelector(`input[name="t1_${i}"]:checked`);
+        const row = document.getElementById(`row-t1-${i}`);
+        if (!checked) {
+          missingCount += 1;
+          if (row) row.classList.add(`row--error`);
+        } else if (row) {
+          row.classList.remove(`row--error`);
+        }
+      }
+
+      const t2Groups = [
+        [`t2-maksim-horizon`, `group-t2-maksim-h`],
+        [`t2-maksim-instrument`, `group-t2-maksim-i`],
+        [`t2-olena-horizon`, `group-t2-olena-h`],
+        [`t2-olena-instrument`, `group-t2-olena-i`],
+        [`t2-parents-horizon`, `group-t2-parents-h`],
+        [`t2-parents-instrument`, `group-t2-parents-i`]
+      ];
+      for (let i = 0; i < t2Groups.length; i += 1) {
+        const sel = document.getElementById(t2Groups[i][0]);
+        const grp = document.getElementById(t2Groups[i][1]);
+        if (!sel || !sel.value.trim()) {
+          missingCount += 1;
+          if (grp) grp.classList.add(`field-group--error`);
+        } else if (grp) {
+          grp.classList.remove(`field-group--error`);
+        }
+      }
+
+      const t3Groups = [
+        [`t3-calc-day`, `group-t3-day`],
+        [`t3-calc-interest`, `group-t3-interest`],
+        [`t3-calc-total`, `group-t3-total`],
+        [`t3-calc-apr`, `group-t3-apr`]
+      ];
+      for (let i = 0; i < t3Groups.length; i += 1) {
+        const inp = document.getElementById(t3Groups[i][0]);
+        const grp = document.getElementById(t3Groups[i][1]);
+        if (!inp || !inp.value.trim()) {
+          missingCount += 1;
+          if (grp) grp.classList.add(`field-group--error`);
+        } else if (grp) {
+          grp.classList.remove(`field-group--error`);
+        }
+      }
+
+      const stepGroups = [
+        [`t3-step1`, `row-t3-step1`],
+        [`t3-step2`, `row-t3-step2`],
+        [`t3-step4`, `row-t3-step4`]
+      ];
+      for (let i = 0; i < stepGroups.length; i += 1) {
+        const inp = document.getElementById(stepGroups[i][0]);
+        const row = document.getElementById(stepGroups[i][1]);
+        if (!inp || !inp.value.trim()) {
+          missingCount += 1;
+          if (row) row.classList.add(`row--error`);
+        } else if (row) {
+          row.classList.remove(`row--error`);
+        }
+      }
+
+      return missingCount;
+    }
+
+    function evaluateAnswers() {
+      let correct = 0;
+
+      // Завдання 1 (6)
+      for (let i = 1; i <= 6; i += 1) {
+        const checked = document.querySelector(`input[name="t1_${i}"]:checked`);
+        const val = checked ? checked.value : ``;
+        if (val === ANSWER_KEYS.t1[`t1_${i}`]) {
+          correct += 1;
+        }
+      }
+
+      // Завдання 2 (6)
+      const maksimH = (document.getElementById(`t2-maksim-horizon`) || {}).value || ``;
+      const maksimI = (document.getElementById(`t2-maksim-instrument`) || {}).value || ``;
+      const olenaH = (document.getElementById(`t2-olena-horizon`) || {}).value || ``;
+      const olenaI = (document.getElementById(`t2-olena-instrument`) || {}).value || ``;
+      const parentsH = (document.getElementById(`t2-parents-horizon`) || {}).value || ``;
+      const parentsI = (document.getElementById(`t2-parents-instrument`) || {}).value || ``;
+
+      if (maksimH === ANSWER_KEYS.t2.maksimH) correct += 1;
+      if (maksimI === ANSWER_KEYS.t2.maksimI) correct += 1;
+      if (olenaH === ANSWER_KEYS.t2.olenaH) correct += 1;
+      if (olenaI === ANSWER_KEYS.t2.olenaI) correct += 1;
+      if (parentsH === ANSWER_KEYS.t2.parentsH) correct += 1;
+      if (parentsI === ANSWER_KEYS.t2.parentsI) correct += 1;
+
+      // Завдання 3А: МФО (4)
+      const dayVal = parseNumericAnswer((document.getElementById(`t3-calc-day`) || {}).value);
+      const intVal = parseNumericAnswer((document.getElementById(`t3-calc-interest`) || {}).value);
+      const totVal = parseNumericAnswer((document.getElementById(`t3-calc-total`) || {}).value);
+      const aprVal = parseNumericAnswer((document.getElementById(`t3-calc-apr`) || {}).value);
+
+      if (Math.abs(dayVal - ANSWER_KEYS.t3Calc.day) < 0.01) correct += 1;
+      if (Math.abs(intVal - ANSWER_KEYS.t3Calc.interest) < 0.01) correct += 1;
+      if (Math.abs(totVal - ANSWER_KEYS.t3Calc.total) < 0.01) correct += 1;
+      if (Math.abs(aprVal - ANSWER_KEYS.t3Calc.apr) < 0.01) correct += 1;
+
+      // Завдання 3Б: Алгоритм 5 кроків (3 пропуски)
+      const s1 = (document.getElementById(`t3-step1`) || {}).value || ``;
+      const s2 = (document.getElementById(`t3-step2`) || {}).value || ``;
+      const s4 = (document.getElementById(`t3-step4`) || {}).value || ``;
+
+      if (checkStep1Blank(s1)) correct += 1;
+      if (checkStep2Blank(s2)) correct += 1;
+      if (checkStep4Blank(s4)) correct += 1;
+
+      // Конвертація у 12-бальну шкільну шкалу
+      const score12 = Math.round((correct / TOTAL_ITEMS) * 12);
+      return { rawCorrect: correct, score12: score12 };
+    }
+
+    async function sendResultToTeacher() {
+      const box = document.getElementById(`delivery-status-box`);
+      const textEl = document.getElementById(`delivery-status-text`);
+      const retryWrap = document.getElementById(`retry-send-wrap`);
+      const retryBtn = document.getElementById(`retry-send-btn`);
+
+      if (textEl) textEl.textContent = `Надсилання результату на ${TEACHER_EMAIL}…`;
+      if (box) box.className = `inset`;
+      if (retryBtn) retryBtn.disabled = true;
+
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: `Фінансова грамотність (9 клас): ${appState.studentName} (${appState.studentClass}) — ${appState.score12}/12`,
+        from_name: `Робочий аркуш · Фінансова грамотність 9 клас`,
+        email: TEACHER_EMAIL,
+        recipient: TEACHER_EMAIL,
+        ПІБ: appState.studentName,
+        Клас: appState.studentClass,
+        Підсумковий_бал: `${appState.score12} із 12`,
+        Час_виконання: formatDuration(appState.durationSec),
+        Перемикання_вкладок: String(appState.tabSwitches),
+        message: [
+          `Отримувач: ${TEACHER_EMAIL}`,
+          `ПІБ учня: ${appState.studentName}`,
+          `Клас: ${appState.studentClass}`,
+          `Підсумковий бал: ${appState.score12} із 12`,
+          `Витрачений час: ${formatDuration(appState.durationSec)} (${appState.durationSec} с)`,
+          `Фіксація перемикання вкладок / вікон: ${appState.tabSwitches}`
+        ].join(`\n`)
+      };
+
+      try {
+        const res = await fetch(WEB3FORMS_URL, {
+          method: `POST`,
+          headers: {
+            'Content-Type': `application/json`,
+            'Accept': `application/json`
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (res.ok && data.success) {
+          appState.emailSent = true;
+          appState.emailError = ``;
+          await persistState();
+          if (box) box.className = `inset--positive`;
+          if (textEl) textEl.textContent = `Результат успішно надіслано вчителю на ${TEACHER_EMAIL}.`;
+          if (retryWrap) retryWrap.classList.add(`hidden`);
+          return;
+        }
+        throw new Error(data.message || `Помилка сервера (${res.status})`);
+      } catch (err) {
+        appState.emailSent = false;
+        appState.emailError = err && err.message ? err.message : `Немає з’єднання`;
+        await persistState();
+        if (box) box.className = `inset--error`;
+        if (textEl) {
+          textEl.textContent = `Не вдалося автоматично надіслати лист на ${TEACHER_EMAIL} (${appState.emailError}). Спробу зафіксовано, ви можете повторити надсилання нижче.`;
+        }
+        if (retryWrap) retryWrap.classList.remove(`hidden`);
+      } finally {
+        if (retryBtn) retryBtn.disabled = false;
+      }
+    }
+
+    async function submitWorksheet() {
+      if (appState.status === `completed`) {
+        renderCompletedView();
+        return;
+      }
+
+      const missing = validateAllFieldsFilled();
+      const valBox = document.getElementById(`submit-validation-box`);
+      const valMsg = document.getElementById(`submit-validation-msg`);
+
+      if (missing > 0) {
+        if (valBox && valMsg) {
+          valMsg.textContent = `Заповніть усі порожні поля перед завершенням роботи (незаповнених полів: ${missing}). Порожні позиції виділено червоним.`;
+          valBox.classList.remove(`hidden`);
+          valBox.scrollIntoView({ behavior: `smooth`, block: `center` });
+        }
+        return;
+      }
+
+      const submitBtn = document.getElementById(`submit-btn`);
+      if (submitBtn) submitBtn.disabled = true;
+
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+
+      const now = Date.now();
+      const elapsedSec = Math.max(1, Math.round((now - appState.startedAtMs) / 1000));
+      const evaluation = evaluateAnswers();
+
+      appState.status = `completed`;
+      appState.completedAtMs = now;
+      appState.durationSec = elapsedSec;
+      appState.score12 = evaluation.score12;
+      appState.rawCorrect = evaluation.rawCorrect;
+
+      await persistState();
+      renderCompletedView();
+      await sendResultToTeacher();
+    }
+
+    function retryEmailSend() {
+      if (appState.status !== `completed`) return;
+      sendResultToTeacher();
+    }
+
+    function renderCompletedView() {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+
+      const introSec = document.getElementById(`intro-section`);
+      const workSec = document.getElementById(`worksheet-section`);
+      const resSec = document.getElementById(`result-section`);
+
+      if (introSec) introSec.classList.add(`hidden`);
+      if (workSec) workSec.classList.add(`hidden`);
+      if (resSec) resSec.classList.remove(`hidden`);
+
+      const scoreEl = document.getElementById(`final-score-display`);
+      const nameEl = document.getElementById(`res-name`);
+      const classEl = document.getElementById(`res-class`);
+      const timeEl = document.getElementById(`res-time`);
+      const swEl = document.getElementById(`res-switches`);
+
+      if (scoreEl) scoreEl.textContent = `${appState.score12} / 12 балів`;
+      if (nameEl) nameEl.textContent = appState.studentName || `—`;
+      if (classEl) classEl.textContent = appState.studentClass || `—`;
+      if (timeEl) timeEl.textContent = formatDuration(appState.durationSec || 0);
+      if (swEl) swEl.textContent = String(appState.tabSwitches || 0);
+
+      const box = document.getElementById(`delivery-status-box`);
+      const textEl = document.getElementById(`delivery-status-text`);
+      const retryWrap = document.getElementById(`retry-send-wrap`);
+
+      if (appState.emailSent) {
+        if (box) box.className = `inset--positive`;
+        if (textEl) textEl.textContent = `Результат надіслано на ${TEACHER_EMAIL}. Спроба завершена та заблокована.`;
+        if (retryWrap) retryWrap.classList.add(`hidden`);
+      } else if (appState.emailError) {
+        if (box) box.className = `inset--error`;
+        if (textEl) textEl.textContent = `Спробу завершено, але лист ще не надіслано (${appState.emailError}).`;
+        if (retryWrap) retryWrap.classList.remove(`hidden`);
+      }
+    }
+
+    async function initWorksheetApp() {
+      setupAntiCheatGuards();
+      const saved = await loadPersistedState();
+      if (saved) {
+        appState = Object.assign(appState, saved);
+        if (appState.status === `completed`) {
+          renderCompletedView();
+        } else if (appState.status === `active`) {
+          renderActiveView();
+        }
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initWorksheetApp();
+    });
+  </script>
+</body>
+</html>
